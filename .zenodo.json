@@ -37,6 +37,12 @@
       "identifier": "https://github.com/spectralsystems/spectral-cxl-flit-sanitizer",
       "relation": "isSupplementedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://spectralsystems.org/Murphy_2026_Everlasting_Light_Cones.pdf",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.24047902"
 }

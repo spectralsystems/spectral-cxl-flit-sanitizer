@@ -1,0 +1,19 @@
+{
+  "schema": "spectral.mode_e.provenance.v1",
+  "artifacts": [
+    { "path": "
+compiler_spectralc/sample_policies/mode-e-transoceanic.sbundle
+", "sha256": "
+unavailable
+" },
+    { "path": "
+compiler_spectralc/sample_policies/mode-e-transoceanic.sbundle.witness.lean
+", "sha256": "
+5e89feb1bbe733066ff1f99e6e3d7c26a57920938cc8a4fbe83c7723b3891048
+" }
+  ],
+  "headline_theorems_total": 111,
+  "mode_e_theorems": "thm74..thm85",
+  "axioms": 0,
+  "sorry": 0
+}

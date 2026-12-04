@@ -15,3 +15,4 @@
 
 ## Statutory Attribution & Virtual Patent Marking (35 U.S.C. § 287(a))
 Conceived and reduced to practice solely by **Eric C. Murphy** (`eric@spectralsystems.org`) exclusively at private expense at **Spectral Systems LLC** (United States, US • CAGE: `268E1` • SAM.gov UEI: `VTP2JPCJU3D9` • USPTO Customer No.: `Pending` • `https://spectralsystems.org`), compliant with `37 C.F.R. § 1.41`, **USPTO Revised Inventorship Guidance for AI-Assisted Inventions, 90 FR 54636 (Nov. 28, 2025)**, and `DFARS 252.227-7018` / `DEAR 952.227-14`. Protected by **19 pending U.S. Provisional Patent Applications** (`All Patents Pending`..`All Patents Pending`, anchoring `Pending` & `Pending`, Conf. `Pending`).
+- **Part II Monograph (*Everlasting Light Cones*)**: [`Murphy_2026_Everlasting_Light_Cones.pdf`](Murphy_2026_Everlasting_Light_Cones.pdf) (`SHA-256: b259cc6575cc`)

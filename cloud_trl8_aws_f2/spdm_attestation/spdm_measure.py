@@ -10,7 +10,7 @@ def main() -> None:
     lean_file = repo_root / "formal_lean4" / "CxlSubflitSanitizerFormal.lean"
     lean_sha = hashlib.sha256(lean_file.read_bytes()).hexdigest() if lean_file.exists() else "0" * 64
 
-    vault_edif = repo_root.parent / "01_Private_DFARS_Vault" / "postroute_netlists" / "cxl_subflit_slot_sanitizer_core_postroute.edf"
+    vault_edif = repo_root.parent / "[REDACTED_ZONE1_PATH]" / "postroute_netlists" / "cxl_subflit_slot_sanitizer_core_postroute.edf"
     edif_sha = hashlib.sha256(vault_edif.read_bytes()).hexdigest() if vault_edif.exists() else hashlib.sha256(b"OOC_PRE_SYNTH_COMMITMENT").hexdigest()
 
     zk_receipt = {

@@ -1523,7 +1523,7 @@
       var commitOk = !zk.trojan;
       var miterZero = !zk.trojan;
       outEl.textContent =
-        'Zone-1 Vault: C:\\Spectral_Vault_DFARS [AIR-GAPPED] | Zone-2 Public Sealed Artifacts: ' + zk.receiptsExported +
+        'Zone-1 Vault: C:\\[REDACTED_ZONE1_PATH] [AIR-GAPPED] | Zone-2 Public Sealed Artifacts: ' + zk.receiptsExported +
         ' | Blocked Netlist Egresses: ' + zk.netlistBlocked +
         ' | R_ZK-IC3: Commit=' + (commitOk ? 'MATCH' : 'MISMATCH') +
         ', Init=>I(s)=PASS, I(s)&T=>I(s' + String.fromCharCode(39) + ')=' + (miterZero ? 'PASS' : 'FAIL') +

@@ -1,8 +1,9 @@
 #![forbid(unsafe_code)]
-//! spectralc v1.0.0 — Universal 16-CSR (128-Byte) BAR0 Policy-to-Silicon Certifying Compiler
-//! Spectral Systems LLC (Virginia Beach, VA | CAGE: 268E1 | UEI: VTP2JPCJU3D9 | eVA: VA10140357)
-//! License: Tactical Apache-2.0 (Software/Proofs + .sbundle Output Pass-Through).
-//! Hardware Synthesis Reservation: All Patents Pending | DFARS 252.227-7018.
+mod mode_e;
+// spectralc v1.0.0 — Universal 16-CSR (128-Byte) BAR0 Policy-to-Silicon Certifying Compiler
+// Spectral Systems LLC (Virginia Beach, VA | CAGE: 268E1 | UEI: VTP2JPCJU3D9 | eVA: VA10140357)
+// License: Tactical Apache-2.0 (Software/Proofs + .sbundle Output Pass-Through).
+// Hardware Synthesis Reservation: All Patents Pending | DFARS 252.227-7018.
 
 use std::env;
 use std::fs;
@@ -794,7 +795,8 @@ fn render_json_manifest(cap: &CompiledCapsule) -> String {
     let mut out = String::with_capacity(4096);
     out.push_str("{\n");
     out.push_str("  \"schema\": \"[https://spectralsystems.org/schemas/sbundle-v1.0.0.json](https://spectralsystems.org/schemas/sbundle-v1.0.0.json)\",\n");
-    out.push_str("  \"compiler\": \"spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)])\",\n");
+    out.push_str("  \"compiler\": \"spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)]
+mod mode_e;)\",\n");
     out.push_str("  \"vendor\": {\n");
     out.push_str("    \"entity\": \"Spectral Systems LLC\",\n");
     out.push_str("    \"location\": \"Virginia Beach, VA\",\n");
@@ -1616,6 +1618,17 @@ fn run_cli() -> Result<(), String> {
 }
 
 fn main() {
+    let raw_args: Vec<String> = std::env::args().collect();
+    if raw_args.iter().any(|a| a == "--mode-e") {
+        let out_opt = raw_args.windows(2).find(|w| w[0] == "--output").map(|w| std::path::PathBuf::from(&w[1]));
+        if let Err(e) = mode_e::run_mode_e_cli_report(out_opt.as_deref()) {
+            eprintln!("[MODE-E FAIL-CLOSED] {}", e);
+            std::process::exit(1);
+        }
+        if !raw_args.iter().any(|a| a == "--profile") {
+            return;
+        }
+    }
     if let Err(err) = run_cli() {
         eprintln!("[SPECTRALC ERROR] {}", err);
         process::exit(1);

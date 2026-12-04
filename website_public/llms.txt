@@ -19,3 +19,4 @@
 - [Patent & Licensing Notice](https://spectralsystems.org/patents): Apache-2.0 verification suite and commercial silicon synthesis rights
 - [Interactive 16-CSR BAR0 Console](https://spectralsystems.org/console-demo/): Bit-accurate 512-bit sub-flit fault-injection and BAR0 register simulator
 - [GitHub Verification Repository](https://github.com/spectralsystems/spectral-cxl-flit-sanitizer): Public verification suite, CycloneDX SBOM, and SHA256SUMS.txt
+- Part II Monograph (Everlasting Light Cones): https://spectralsystems.org/Murphy_2026_Everlasting_Light_Cones.pdf (SHA-256: b259cc6575cc)
