@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "agency": "Spectral Systems LLC (CAGE: 268E1 | UEI: VTP2JPCJU3D9)",
+  "measurementType": {
+    "method": "modules"
+  },
+  "releases": [
+    {
+      "name": "spectral-cxl-flit-sanitizer",
+      "repositoryURL": "https://github.com/spectralsystems/spectral-cxl-flit-sanitizer",
+      "description": "Kernel Zero (v1.1.0): Zero-BRAM CXL 3.0-4.0 / UCIe Sub-Flit Capability Sieve, 16-CSR MISRA C:2023 BAR0 ABI, Zero-Crate Rust Certifying Compiler, and 123 Zero-Axiom Init.Prelude Lean 4 Proofs.",
+      "permissions": {
+        "licenses": [
+          {
+            "name": "Apache-2.0",
+            "URL": "https://github.com/spectralsystems/spectral-cxl-flit-sanitizer/blob/main/LICENSE"
+          }
+        ],
+        "usageType": "openSource",
+        "exemptionText": "Public Zone-2 verification suite is Apache-2.0; air-gapped Zone-1 synthesizable silicon RTL/GDSII is withheld at 100% private expense under DFARS 252.227-7018 and DEAR 48 C.F.R. 952.227-14."
+      },
+      "laborHours": 4200,
+      "tags": [
+        "cxl",
+        "ucie",
+        "zero-trust",
+        "formal-verification",
+        "lean4",
+        "pqc",
+        "cnsa-2-0",
+        "mosa"
+      ],
+      "contact": {
+        "email": "admin@spectralsystems.org",
+        "name": "Spectral Systems LLC"
+      }
+    }
+  ]
+}

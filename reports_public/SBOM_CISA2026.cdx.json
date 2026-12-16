@@ -1,0 +1,227 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:738d3343-5ff0-5498-a1df-5b555fcc8920",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T19:35:54Z",
+    "lifecycles": [{"phase": "post-build"}],
+    "tools": {"components": [{"type": "application", "bom-ref": "tool-spectralc-1.1.0", "name": "spectralc", "version": "1.1.0", "hashes": [{"alg": "SHA-256", "content": "866132a9fe6ad341acae26bfe2bf7910da149265e987e1cbeaa138ec29dcbc53"}, {"alg": "SHA-384", "content": "f07050a1b65fab6fbcfd653b4dcbce3ecba1669e1839e5dbf616de36237ccdaf026f98198efc1f393337d35289e9d049"}]}]},
+    "supplier": {"name": "Spectral Systems LLC", "url": ["https://spectralsystems.org"], "contact": [{"name": "Spectral Systems LLC", "email": "admin@spectralsystems.org"}]},
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:generic/spectralsystems/kernel-zero@1.1.0",
+      "name": "kernel-zero",
+      "version": "1.1.0",
+      "cpe": "cpe:2.3:a:spectralsystems:kernel_zero:1.1.0:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/spectralsystems/kernel-zero@1.1.0",
+      "description": "Kernel Zero: Zero-BRAM Sub-Flit Capability Sieve & 123 Zero-Axiom Lean 4 Theorems (Laws I-VI)",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "properties": [
+        {"name": "cisa:2026:generationContext", "value": "after-build"},
+        {"name": "cisa:2026:thirdPartyDependencyCount", "value": "0"},
+        {"name": "cisa:2026:zone1RtlStatus", "value": "withheld"},
+        {"name": "cisa:2026:redactionInquiryProcess", "value": "Zero-knowledge CNF/LRAT & ZK-IC3 miter verification via tests/verify_zk_ic3_lrat_miter.py (reports_public/ZK_LEC_MITER_RECEIPT.json); warranted U.S. Government / CRADA inquiry via mailto:admin@spectralsystems.org (Spectral Systems LLC, CAGE: 268E1, UEI: VTP2JPCJU3D9)."},
+        {"name": "cisa:g7:2026:sbomForAiContainment", "value": "Hardware sub-flit capability cage (CSR 0x00/0x60/0x70), BBP SVD weight-extraction ceiling Q_max=10000 < 21845 (CSR 0x38), and hardware-corroborated tamper/near-miss counter (CSR 0x48; aligned with enacted FY26 NDAA Secs. 1512-1513, enacted H.R. 1520 Sec. 165, DOJ Dec 2026 SI Guidance / EO 14439, and FY27 NDAA Conference Bill Text H.R. 11244 Secs. 1542, 1546, 10306, 10314)."}
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "device",
+      "bom-ref": "zone1-withheld-silicon-rtl",
+      "name": "cxl_subflit_sanitizer_enclave_top (Zone-1 Air-Gapped Hardware RTL)",
+      "version": "1.1.0",
+      "scope": "excluded",
+      "properties": [{"name": "cisa:2026:componentStatus", "value": "withheld"}, {"name": "cisa:2026:dataRightsAuthority", "value": "DFARS 252.227-7015/7017/7018 & DEAR 48 C.F.R. 952.227-14 (Alternates II & III)"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:Murphy_2026_Everlasting_Light_Cones.pdf",
+      "name": "Murphy_2026_Everlasting_Light_Cones.pdf",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "b259cc6575cc19d86d2847a1c352da23713c5046b49535a819d66a99b694b808"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:Murphy_2026_Finite_Fields_Forever.pdf",
+      "name": "Murphy_2026_Finite_Fields_Forever.pdf",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "b3e26a2defcfd96bfb63aeee453cba035cd300e26db5f8960d656f71009a861c"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:Murphy_2026_Ones_Without_Remainder.pdf",
+      "name": "Murphy_2026_Ones_Without_Remainder.pdf",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "574e9209ce2b6f345bdf786f38f38c63ce3b6b54d30162a569b909a39f48f048"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:compiler_spectralc/Cargo.toml",
+      "name": "compiler_spectralc/Cargo.toml",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "abf0653b060be7e7f882cdb8e0674eb1352902affff682f3cdcb1543ee2d0b84"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:compiler_spectralc/src/compliance_2026.rs",
+      "name": "compiler_spectralc/src/compliance_2026.rs",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "6bee84ddf1db909f3d16211275485a4f2fa375735700924fc380bf89b39f8fb6"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:compiler_spectralc/src/main.rs",
+      "name": "compiler_spectralc/src/main.rs",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "15905b9b79a7a38e9f9bf04d3f285759e6e50791a694d1ed4181fc9bb23a5bc5"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:compiler_spectralc/src/mode_e.rs",
+      "name": "compiler_spectralc/src/mode_e.rs",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "e92064c5c253a03ad4a0b2101a8a003023b1fa6750f14fb38f3bc2507768fd7a"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:driver_cxl_vfio/spectral_cxl_vfio.c",
+      "name": "driver_cxl_vfio/spectral_cxl_vfio.c",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "079d112a0df98ac730f9a69a1ea2be2772df6ea3476a3573cfdca61d63ebf821"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:formal_lean4/CxlSubflitLawVClosure.lean",
+      "name": "formal_lean4/CxlSubflitLawVClosure.lean",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "9614d8e6baa5bee3540bcfe0dd77151e1f764ba0ca32cb819d7257d0a240cc35"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:formal_lean4/CxlSubflitLawVIQuantumClosure.lean",
+      "name": "formal_lean4/CxlSubflitLawVIQuantumClosure.lean",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "10a196638b941ce84f70debea33b1a0a879c75f3baf1af69d0f573d1d9bcfe50"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:formal_lean4/CxlSubflitPhysicsCorollaries.lean",
+      "name": "formal_lean4/CxlSubflitPhysicsCorollaries.lean",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "0cf2fbcbb518cc20f66c3f1749da7b598cb4f1fe1b6167fc0b6f7b374e7d5557"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:formal_lean4/CxlSubflitSanitizerExtensions.lean",
+      "name": "formal_lean4/CxlSubflitSanitizerExtensions.lean",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "7cf45aeb0a7fbc5815ed40308991446e31de9f85badccbeb1ddaeb64a9f08707"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:formal_lean4/CxlSubflitSanitizerFormal.lean",
+      "name": "formal_lean4/CxlSubflitSanitizerFormal.lean",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "9a84d51e64155ee06884ec37106d2e782fab43d109fece8864858c68c4fe4164"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:formal_lean4/CxlSubflitSanitizerV110Unified.lean",
+      "name": "formal_lean4/CxlSubflitSanitizerV110Unified.lean",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "f488e6bb151f28980beaafd164a32017cfc4419b222cc0e203a42ebdb6b4a128"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:formal_lean4/SheafCosetIsometry.lean",
+      "name": "formal_lean4/SheafCosetIsometry.lean",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "b418315742f08747d159b4b528a45f4393eafbd044f73bada01b831788175c00"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:registers/bar0_abi_v1.json",
+      "name": "registers/bar0_abi_v1.json",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "390aeb8fbfe1da3f4dc4df85113203f65280c07b63a9cb115d75fd10036532b2"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:registers/cxl_sanitizer_bar0_ipxact.xml",
+      "name": "registers/cxl_sanitizer_bar0_ipxact.xml",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "509457820f383e4338d410ab9d15875f0dc8d397f3586fc2ae5de68ee6aa9d90"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:registers/cxl_sanitizer_bar0_ipxact_2022.xml",
+      "name": "registers/cxl_sanitizer_bar0_ipxact_2022.xml",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "509457820f383e4338d410ab9d15875f0dc8d397f3586fc2ae5de68ee6aa9d90"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:registers/cxl_sanitizer_bar0_regs.h",
+      "name": "registers/cxl_sanitizer_bar0_regs.h",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "bdd307208de3f2c71c727ef8df637622cbb268449649cbf60a518b1452ba1fd5"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:reports_public/CYCLONEDX_1_7_CBOM.cdx.json",
+      "name": "reports_public/CYCLONEDX_1_7_CBOM.cdx.json",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "e2d430d7eb0e2b323f4b3b52616a499407c68a0740d0bda28036cbd5eb1c45da"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:reports_public/OSCAL_1_1_3_ASSESSMENT_RESULTS.json",
+      "name": "reports_public/OSCAL_1_1_3_ASSESSMENT_RESULTS.json",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "a2fa7ecb38fbef443bc97a6a86fe4ffe30132166df33b0098254080cd6864b4d"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:reports_public/ZK_LEC_MITER_RECEIPT.json",
+      "name": "reports_public/ZK_LEC_MITER_RECEIPT.json",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "febefef99446c79c95079c2617e4ab7c0f7fbe547af5951463e845fd65c6a5f5"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/test_agilex_cxl_trl7_hil.c",
+      "name": "tests/test_agilex_cxl_trl7_hil.c",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "8f5a8a7e3576c45b90a8c897cae8e8b8ad17a2f6202b9bb8f23e0bf1b5c4244d"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/test_aws_f2_trl6_hil.c",
+      "name": "tests/test_aws_f2_trl6_hil.c",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "6b8f095dc33c7651e63e05530d4e8f5b6a2ea09c0542b3625b631c47e5a18cce"}]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/test_bar0_driver.c",
+      "name": "tests/test_bar0_driver.c",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "9e1f6e862dc58028857120046f80eb5bbe89d656de8965c6f926267b56d086bc"}]
+    }
+  ],
+  "dependencies": [{"ref": "pkg:generic/spectralsystems/kernel-zero@1.1.0", "dependsOn": []}],
+  "signature": {
+    "algorithm": "LM-OTS_SHA256_N32_W8",
+    "pqcEnvelopePolicy": "CNSA-2.0-STRICT (ML-DSA-87 AND SP-800-208-LMS; 0 SLH-DSA)",
+    "keyId": "urn:spectralsystems:268E1:sp800-208:lmots-w8-q0",
+    "publicKey": {
+      "kty": "OKP",
+      "alg": "RFC8554-LMOTS-SHA256-N32-W8",
+      "hex": "000000045350454332363845314349534132362100000000c5a246e81a74db9725b030761f91f553119f62de4156e2b8055e6f9950ed323d"
+    },
+    "signedPayloadSha384": "2fb43c33e513da0e1275fb440cff0004fb87d90be0a4caeb8ad89544be09a23e58171fbf770ade55acb2bd99509deee0",
+    "value": "000000049f80a9c1d4c6cffd0e9af15eed3e7b637654b6df1eb5cf83a2ea0b9f6c8d8edc1dbe66ba69b4499e21e6ee927cba6c06e8b99f81bb6e250a3dcad1ba832afb86ea3ef430060c4d103dfa3065144e7cb049bdf8efd1d86296f114c97fd37ef9466a8c817404421e034287407c4bc2741ea02bc95d551c9491a85e2e9047253ead3591df71b1925ba408bb28c93ca0d4f38be5944f83166427d11efcf545da5822f60363f32c3d295a6c9e493015f78d7cceb387b26f0d8d052da9d91b18d8500149af8403a77bd31e26ea59d0e6ad0feaae3361c101c3a5df8496743498277239a9f4ce1e7b64b7daa71ec69ff22d2915484105a9e33399fb0ae01eeb23988c3b5d3d5ef73963fbbb84c4cc79d440208ecee221478785506347a7299455fb4cc0d67f374c5dc70c4d882296d697c7487d1875f4520e85e97d55faf03e714bce0cfe093f92c619e42110dd5872cc6e4fd4e6021b831fec66fb4b2b4f6a6c546f50b7878b24c2abffd0a9d6b161bdc2525473e24b4c5e1f87eaba99b4fcff6a224724afbceb7e3cb28b747feaf3192fe856d7a1165f8ecab915222efd6bcf88b7f2831015371c906a5e41313faf03a21abc6f3bf968a6cb2a355ef4174962aef3c44d4195024c17ab6750f4c9a664b261443a4754c0a4ec12cb9035caa8ba6ae11a01b95fad3a7ee80af0284d76f15db81c46da8423efff99e0540daec32d75724857a0e4d9f43b1b7929538ea6c500000bce34474e096e8fee512caaff388c1d4ebbe10cb78ab62bcc59807028b154ae00c6218fbfcfbf7903f4af1ef3e8a58b7fb2d90bb38bccd3c78e7b12b19383538a90c7d023a6a386d3a0b74195a0ba458dbf3a49914be5562220d5f4cc3b28157b7f366ddfb5f57e45a73d6dbe90bdc1250d95a36fa6f0e8281ee0e47f05669b5e4732b5bd193c573aa6ebe695fa0ddbf741c255c8cdb74ef164a801b290dcfec91ac5638506e1cf5a7e29a23a1ac678d9c0b4f76607f948e3ab83c8fe5d41b81b2c8ab4eca79ea3589463ef3a272587cf92959c4ff4ed2ddaf1255db8b99b23dedd4bec853121da89930f75c37089af9b161d56dfce548a58d5a06868b2faa49e05037b3c84bf6fbfc7416ee2a65900ee27af11561612831f8415a137d140a460b108076f4a43e17c5d81897758535fe8f632d455f8252b1f9c8326fa126a50511b42bd191346a3104e0ef848dbc35e9bc88f7ba3977bf8a4aeedebf58dfde2aa4151dce1fc657e2847c3467634e0b95f3e5b13e9f9ef5f2e27cfee2540ccb4c73e3507b31e468519b117502e4ddf7641b361ab8645ec7e195b12702740e3388c0bb249d92356a06136213413e200fffa94289a3c765d24d4646bc02ddae7d0a81edf6c628ed5fc78997fb8955135b14bbc143b05860bbddadb20900ab40e7a45aa07d5177c8f62bbcc222b89dd48515e8ab549dfbcc61876be8306b98b247a0d2b4322a809e80d7fda782e9f77ddabed39eef05a40bfb4092b1ddab858a0986b5cb089ceab34097f8d562c4e9b798e0b4e5d00e4b324e9845c3c3d67f961576c8d78d838c9107448f7e1f6793d220f44"
+  }
+}

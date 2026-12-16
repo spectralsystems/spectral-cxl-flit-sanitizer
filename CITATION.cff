@@ -1,16 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this hardware architecture, formal proof suite, or silicon verification ledger, please cite it as below."
+message: "If you use this hardware architecture, formal proof suite, or silicon verification ledger, please cite the trilogy below."
 title: "Finite Fields Forever: Assured Memory Isolation in a Single Logic Gate"
-version: "0.0.0"
+version: "1.1.0"
 doi: "10.5281/zenodo.24047901"
-date-released: "2026-11-20"
+date-released: "2026-12-16"
 url: "https://spectralsystems.org"
 repository-code: "https://github.com/spectralsystems/spectral-cxl-flit-sanitizer"
 license: "Apache-2.0"
 authors:
-  - family-names: "Murphy"
-    given-names: "Eric"
-    email: "eric@spectralsystems.org"
+  - name: "Spectral Systems LLC"
+    email: "admin@spectralsystems.org"
     affiliation: "Spectral Systems LLC"
 identifiers:
   - type: doi
@@ -18,7 +17,13 @@ identifiers:
     description: "Zenodo All-Versions Concept DOI"
   - type: doi
     value: "10.5281/zenodo.24047902"
-    description: "Zenodo Release Snapshot DOI"
+    description: "Zenodo Part I Release Snapshot DOI"
   - type: url
-    value: "https://spectralsystems.org/preprint_Murphy_v1.pdf"
-    description: "Canonical Monograph PDF on spectralsystems.org"
+    value: "https://spectralsystems.org/Murphy_2026_Finite_Fields_Forever.pdf"
+    description: "Part I Monograph PDF (Finite Fields Forever)"
+  - type: url
+    value: "https://spectralsystems.org/Murphy_2026_Everlasting_Light_Cones.pdf"
+    description: "Part II Monograph PDF (Everlasting Light Cones)"
+  - type: url
+    value: "https://spectralsystems.org/Murphy_2026_Ones_Without_Remainder.pdf"
+    description: "Part III Monograph PDF (Ones Without Remainder)"

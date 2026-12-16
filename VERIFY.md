@@ -41,7 +41,7 @@ sha256sum -c SHA256SUMS.txt
 ## 3. Protocol for Under-NDA / CRADA Zone-1 Vault Inspection & Live AWS F2 AFI Entitlement
 
 Government contracting officers (DARPA, CDAO, DOE/NNSA, NSA) and semiconductor prime evaluators may request:
-1. **Live AWS EC2 `f2.6xlarge` AFI Execution Entitlement:** Provide your 12-digit AWS Account ID to `eric@spectralsystems.org` to receive `loadPermission` on `agfi-03b742e2a9cd2c0f2` (800k-slot BIST & 19,990-trace TVLA) and `agfi-08becf3b40b169674` (16 GB HBM2 DMA).
+1. **Live AWS EC2 `f2.6xlarge` AFI Execution Entitlement:** Provide your 12-digit AWS Account ID to `admin@spectralsystems.org` to receive `loadPermission` on `agfi-03b742e2a9cd2c0f2` (800k-slot BIST & 19,990-trace TVLA) and `agfi-08becf3b40b169674` (16 GB HBM2 DMA).
 2. **Zone-1 RTL / Netlist Inspection:** Available under mutual NDA or Federal CRADA (`Spectral Systems LLC`, `CAGE: 268E1`, `SAM.gov UEI: VTP2JPCJU3D9`).
 
 ## 5-Ceiling Mathematical Brutal Fuzzer & Proof Matrix (Executed on Every GitHub Actions Run)
@@ -52,3 +52,7 @@ Government contracting officers (DARPA, CDAO, DOE/NNSA, NSA) and semiconductor p
 | **3. 1-Step Inductive Infinite Horizon** | Every reachable `(actDeg, shadDeg, fifoCnt, bank_valid, lock_eg)` state tuple, transition edge, & 137-tick ranking supermartingale drain | `12,474` states / `54,054` transitions / `137 -> 0` RSM drain |
 | **4. 100% Adversarial Mutation Kill-Matrix** | All `320` single-bit `LUT6_2` SRAM flips + `12` architectural BAR0 protocol/ratchet/FLR Trojans (`0->1`, `d_rev=9`, `bank=00`, `BBP>21845`) | **`332 / 332` (`100.0%` kill rate, `0` survivors)** |
 | **5. 1,000,000-Slot Hostile Stream** | `250,000` 512-bit flits (`1,000,000` co-packed 128-bit slots) across warm PCIe FLR + Sandia SST `300,000`-slot trace co-simulation | `CSR 0x28 == CSR 0x30 == 1,000,000`, `99.2%` goodput, `8.0 ns` P99.99, `0.0 GB` DRAM tax |
+
+## 4. Human Understanding & Workload Owner Falsifiability Case (`spectralc --explain-capsule`)
+- Read the 3-tier specification-to-silicon isomorphism & falsifiability dossier: [`docs/HUMAN_UNDERSTANDING_AND_FALSIFIABILITY_CASE.md`](docs/HUMAN_UNDERSTANDING_AND_FALSIFIABILITY_CASE.md)
+- Inspect any compiled 256-byte `.sbundle` in 1 screen: `spectralc --explain-capsule compiler_spectralc/sample_policies/genesis-modcon.sbundle`

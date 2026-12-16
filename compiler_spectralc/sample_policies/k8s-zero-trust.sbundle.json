@@ -1,9 +1,9 @@
 {
-  "schema": "[https://spectralsystems.org/schemas/sbundle-v1.0.0.json](https://spectralsystems.org/schemas/sbundle-v1.0.0.json)",
-  "compiler": "spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
+  "schema": "https://spectralsystems.org/schemas/sbundle-v1.1.0.json",
+  "compiler": "spectralc v1.1.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
   "vendor": {
     "entity": "Spectral Systems LLC",
-    "location": "Virginia Beach, VA",
+    "location": "United States",
     "cage": "268E1",
     "sam_uei": "VTP2JPCJU3D9",
     "virginia_eva": "VA10140357",
@@ -14,12 +14,12 @@
   "cots_sku": "SKU-1V ($9,850 Cloud Enclave) / Enterprise AI Cloud ($75,000-$150,000/yr)",
   "buyer_roi_headline": "1.36 ms Kubernetes ValidatingAdmissionWebhook BAR0 seal + BBP LoRA SVD weight-extraction lockout at Q_max = 10,000 < Q*_BBP = 21,845 queries (thm33).",
   "scope_and_price_paid": "Tenants exhausting Q_max = 10,000 high-rank logit queries require epoch rotation before issuing additional un-clamped queries, trading unbounded API probing for BBP spectral weight protection.",
-  "studio_permalink": "[https://spectralsystems.org/compiler.html#profile=](https://spectralsystems.org/compiler.html#profile=)k8s-zero-trust&racks=1",
+  "studio_permalink": "https://spectralsystems.org/compiler.html#profile=k8s-zero-trust&racks=1",
   "license_mode": "EVAL_1NODE_10K_BURSTS",
   "license_id": "UNLICENSED-EVAL-1NODE",
   "clean_room_warrant": "Clean-Room 35 U.S.C. 284 Non-Contamination Warrant: compiled solely from public interface specifications and Spectral Systems original finite-field algebra; compiler outputs (.sbundle/.h/.svh/.lean/.json) carry 100% GCC/LLVM-style user ownership pass-through.",
   "bar0_sha256_fips180_4": "9b52d6d3d88a056c91f0067992c77721ec59ec4a65e4699b0ee6e5f77367dde1",
-  "mldsa87_envelope_commitment": "78c4b842054dd52368f17100ec3ed84e30178e8c6b5e519f1d3e61c86904f482",
+  "pqc_detached_envelope_commitment_sha384": "686591dade8b076f9c0fe65960a6f0d4bbe75179a320e097a0ea589b9c05fc18ad2d19591524a8d3947634758f2f3ad0",
   "submode": "11 Dual-Bank Vieta V.2 Shadow Bezout (thm20, thm35)",
   "mantissa_clamp": "01 E8M0 9-bit (0x3F80, 43.75% toggle shave)",
   "active_vieta_degree_d_rev": 6,
@@ -51,6 +51,6 @@
     {"offset": "0x60", "name": "CSR_FINE_COHORT_BK", "value": "0x000035D5A947E04C", "summary": "Dual-banked fine cohort mask AG(2,8) Steiner (thm17) or GF(2^8)[Z] Vieta sigma_8..sigma_1 (thm20)"},
     {"offset": "0x68", "name": "CSR_TIME_WHEEL_64", "value": "0xFFFFFFFFFFFFFFFC", "summary": "Autonomous 64-bucket O(1) TTL lease timing wheel p_{t,fine}[63:0] (132,600 4-KB cohorts)"},
     {"offset": "0x70", "name": "CSR_SPID_LIVE_MAP", "value": "0xFFFFFFFFFFFFFFEB", "summary": "Cold-POR 64-tenant live SPID authorization bitmap (0xFFFFFFFFFFFFFFEB revoking SPIDs 2 & 4)"},
-    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x000C40003F8000A5", "summary": " fine submode (0..3); 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
+    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x000C40003F8000A5", "summary": "[51:50] fine submode (0..3); [47:46] 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
   ]
 }

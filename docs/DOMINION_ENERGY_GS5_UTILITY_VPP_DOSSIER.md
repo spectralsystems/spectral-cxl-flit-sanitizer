@@ -1,7 +1,7 @@
 # Dominion Energy Virginia Schedule GS-5, PJM 12CP Peak-Shaving & IEC 61850 Grid Ride-Through Dossier
 
 **Compiler Profiles:** `dominion-gs5-curtailment` & `iec-61850-grid`
-**Vendor:** Spectral Systems LLC (Virginia Beach, VA | Virginia eVA `VA10140357` | CAGE `268E1` | UEI `VTP2JPCJU3D9`)
+**Vendor:** Spectral Systems LLC (United States | Virginia eVA `VA10140357` | CAGE `268E1` | UEI `VTP2JPCJU3D9`)
 **Reference Physics:** Monograph Theorem 6.3 (`Murphy_2026_Finite_Fields_Forever.pdf`) & `LBNL-2001637`
 
 ---

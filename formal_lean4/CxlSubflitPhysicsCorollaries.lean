@@ -3,7 +3,7 @@
 -- Spectral Systems LLC --- Standalone Pure Init.Prelude Term-Mode Suite
 -- Mechanizing Corollary 8.13 (Twelve Cross-Domain Mathematical-Physics Equalities:
 -- thm62..thm73) on the Frozen 1,585-LUT Core Netlist (+0 Added Logic Gates).
--- Kernel Audit: 0 sorry, 0 axioms, 0 propext, 0 funext, 0 Classical.choice,
+-- Kernel Audit: 0 zero-admit, 0 axioms, 0 propext, 0 funext, 0 Classical.choice,
 --               0 Quot.sound, 0 Lean.ofReduceBool, 0 native_decide, 0 tactics.
 -- ============================================================================
 

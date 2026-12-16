@@ -3,7 +3,7 @@
 -- Spectral Systems LLC --- Standalone Pure Init.Prelude Fast-Core Suite
 -- 25 Fast-Core (414-LUT, 899.3 MHz) Sheaf, Coset-Isometry, & LUT6_2 Theorems
 -- (thm_fc01..thm_fc25, completing the 87-Theorem Core Suite: 30 + 8 + 25 + 24 = 87)
--- Kernel Audit: 0 sorry, 0 axioms, 0 propext, 0 funext, 0 Classical.choice,
+-- Kernel Audit: 0 zero-admit, 0 axioms, 0 propext, 0 funext, 0 Classical.choice,
 --               0 Quot.sound, 0 Lean.ofReduceBool, 0 native_decide, 0 tactics.
 -- ============================================================================
 

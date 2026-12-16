@@ -64,7 +64,7 @@ def test_lean4_99_zero_axiom_headline_corpus():
 def test_two_zone_dfars_airgap_and_sha256_manifest():
     leaked = [
         p.name for p in STAGE.rglob("*")
-        if p.is_file() and ".git" not in p.parts and p.suffix.lower() in {".sv", ".vhd", ".edf", ".dcp", ".bit", ".xsa"}
+        if p.is_file() and ".git" not in p.parts and p.suffix.lower() in {".sv", ".svh", ".vhd", ".edf", ".dcp", ".bit", ".xsa"}
     ]
     assert len(leaked) == 0, f"Leaked netlist/RTL files in public repo: {leaked}"
 

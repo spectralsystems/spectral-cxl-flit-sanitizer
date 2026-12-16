@@ -202,7 +202,7 @@ def main() -> None:
             "metadata": {
                 "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "manufacture": {"name": "Spectral Systems LLC", "url": ["https://spectralsystems.org"]},
-                "authors": [{"name": "Eric C. Murphy", "email": "eric@spectralsystems.org"}],
+                "authors": [{"name": "Spectral Systems LLC", "email": "admin@spectralsystems.org"}],
             },
             "components": components,
         }

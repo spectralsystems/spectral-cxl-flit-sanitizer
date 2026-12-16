@@ -1,60 +1,70 @@
 {
-  "schema": "spectral.vendor.profile.v1.0.0",
-  "updated_utc": "2026-11-09T18:11:26Z",
-  "legal_name": "Spectral Systems LLC",
-  "jurisdiction": "United States",
-  "founder_and_pi": "Eric C. Murphy",
-  "contact_email": "eric@spectralsystems.org",
-  "website": "https://spectralsystems.org",
-  "capability_statement_pdf": "https://spectralsystems.org/capability-statement.pdf",
-  "monograph_pdf": "https://spectralsystems.org/preprint_Murphy_v1_0_0.pdf",
-  "verification_repository": "https://github.com/spectralsystems/spectral-cxl-flit-sanitizer",
-  "identifiers": {
-    "dla_cage_code": "268E1",
-    "sam_gov_uei": "VTP2JPCJU3D9",
-    "virginia_eva_id": "VA10140357",
-    "ntdc_status": "Non-Traditional Defense Contractor (10 U.S.C. 4022 Prototype OTA Eligible)",
-    "patent_portfolio": "All Patents Pending (All Patents Pending; 100% Private Expense under DFARS 252.227-7018 & DEAR 952.227-14)"
+  "schema": "https://spectralsystems.org/schemas/vendor-profile-v1.1.0.json",
+  "entity": {
+    "legal_name": "Spectral Systems LLC",
+    "sole_inventor_and_founder": "Spectral Systems LLC (37 C.F.R. 1.41 / USPTO 90 FR 54636)",
+    "headquarters": "United States",
+    "cage_code": "268E1",
+    "sam_uei": "VTP2JPCJU3D9",
+    "virginia_eva": "VA10140357 / SUP373159",
+    "ntdc_status": "Non-Traditional Defense Contractor (10 U.S.C. 4022 Prototype OTA & 42 U.S.C. 7256(a) Eligible)",
+    "patent_posture": "All Patents Pending (100% Private Expense under DFARS 252.227-7015/7017/7018 & DEAR 48 C.F.R. 952.227-14)"
   },
-  "classifications": {
-    "naics_codes": [
-      "334413",
-      "541715",
-      "541512",
-      "513210"
-    ],
-    "psc_codes": [
-      "5962",
-      "AC12",
-      "AC13",
-      "7A21"
-    ]
+  "procurement_governance": {
+    "price_fence_policy": "FAR 12.209 Objective Scope Differentiation: sub-$25k GPC SKUs are strictly EVAL-ONLY (90-Day, Single-Node, Non-Production, Zero-Support AS-IS) and cannot be extrapolated as production fleet licenses.",
+    "order_routing": "Quote-Gated KYC Screening (15 C.F.R. 744.24 Data Center End-Use & NSPM-33 Zero-FOCI Verification) with Net-30 Tax-Exempt Invoicing"
   },
-  "verified_hardware_baselines": {
-    "lean4_formal_kernel": "30 Constructive Term-Mode Theorems (Init.Prelude, 0 sorry, 0 axioms)",
-    "fpga_16nm_xcvu47p": "1,585 Core CLB LUTs (0.12%), 0 BRAM/URAM/DSP, 0.124 ns Stage-1 Sieve, +1.048 ns WNS (338.8 MHz), 35.0 mW",
-    "asic_7nm_asap7": "9,678 Core / 27,877 Enclave Cells (0.003335 mm2 enclave), 693.19 MHz Fmax, 3.728 mW, 0 SRAM",
-    "aws_f2_bist_agfi": "agfi-03b742e2a9cd2c0f2 (afi-07282de69eecfd279, 800,000 sub-flit slots, TVLA max |t| = 0.0)",
-    "aws_f2_hbm2_dma_agfi": "agfi-08becf3b40b169674 (afi-0f2ddd7dc87d81193, 16 GB HBM2 DMA, 100% sentinel survival, 0 CmpltTO)"
+  "verified_baselines": {
+    "lean4_formal_kernel": "123 Constructive Zero-Axiom Init.Prelude Theorems (99 Core + 12 Law V thm74-thm85 + 12 Law VI thm86-thm97, 0 sorry, 0 axioms)",
+    "fpga_16nm_xcvu47p": "1,585 Core CLB LUTs (0.12%), 1,157 FFs, 0 BRAM/URAM/DSP, 0.124 ns Stage-1 Sieve, +1.048 ns WNS (338.8 MHz), 35.0 mW",
+    "asic_7nm_asap7_300k": "9,678 Core / 27,877 Enclave Cells (0.003335 mm2), 693.19 MHz Fmax, 3.728 mW, 0 SRAM (300 K room-temperature predictive PDK)",
+    "aws_f2_dual_afi": "agfi-03b742e2a9cd2c0f2 (800k BIST slots, TVLA max|t|=0.0) & agfi-08becf3b40b169674 (16 GB HBM2 DMA, 99.20% goodput, 0 CmpltTO)"
   },
-  "commercial_cots_skus": [
+  "part_number_schedule": [
     {
-      "sku": "SKU-1",
+      "part_number": "SPEC-EVAL-EDU-01",
+      "price_usd": 4850.0,
+      "tier": "EVAL-ONLY (90-Day, 1-Seat Academic, Non-Production, Zero-Support AS-IS)",
+      "vehicle": "University P-Card",
+      "scope": "Single-seat academic digital twin, 123 Lean 4 proofs & MISRA C11 BAR0 simulation harness"
+    },
+    {
+      "part_number": "SPEC-EVAL-SWAM-01",
       "price_usd": 9850.0,
-      "vehicle": "FAR 13.201 GPC Micro-Purchase",
-      "scope": "45-Day 16nm FPGA & Lean 4 Formal Evaluation Package"
+      "tier": "EVAL-ONLY (45-Day, Single-Node, Non-Production, Zero-Support AS-IS)",
+      "vehicle": "VA eVA Micro-SWaM / FAR 13.201 GPC",
+      "scope": "Single-node 16nm xcvu47p eval drop, spectralc v1.1.0, CycloneDX 1.7 SBOM/CBOM & OSCAL 1.1.3"
     },
     {
-      "sku": "SKU-2",
+      "part_number": "SPEC-MOSA-GPC-01",
+      "price_usd": 14850.0,
+      "tier": "EVAL-ONLY (90-Day, Single-Node Federal Lab, Non-Production, Zero-Support AS-IS)",
+      "vehicle": "FAR 13.201 Federal GPC (<$15k)",
+      "scope": "Federal lab MOSA IEEE 1685-2022 IP-XACT + C11 VFIO/BAR0 eval kit + cATO OSCAL 1.1.3 matrix"
+    },
+    {
+      "part_number": "SPEC-PILOT-F2-02",
       "price_usd": 24950.0,
-      "vehicle": "FAR 13.201 DoD Lab / University GPC (<= $25k)",
-      "scope": "90-Day Dual-AFI AWS F2 + 7nm ASAP7 + spectralc/k3s Operator Pilot"
+      "tier": "EVAL-ONLY (90-Day, Single-Node Dual-AFI Pilot, Non-Production, Zero-Support AS-IS)",
+      "vehicle": "FAR 13.201 DoD/DOE Lab GPC (<=$25k)",
+      "scope": "90-day AWS F2 Dual-AFI entitlement + 7nm ASAP7 sign-off dossier + k3s operator non-production pilot"
     },
     {
-      "sku": "SKU-3",
+      "part_number": "SPEC-CORE-EDIF-03",
       "price_usd": 95000.0,
+      "tier": "PRODUCTION SINGLE-PROGRAM FFP",
       "vehicle": "FAR Part 12 Simplified Acquisition / 10 U.S.C. 4022 OTA",
-      "scope": "Single-Program Encrypted EDIF Netlist, SVA VIP & 12-Month Engineering Integration"
+      "scope": "Single-program IEEE 1735 encrypted post-route EDIF netlist, SVA VIP suite & 12-month integration"
+    },
+    {
+      "part_number": "SPEC-ENT-FFP-04",
+      "price_usd_range": [
+        250000.0,
+        1950000.0
+      ],
+      "tier": "ENTERPRISE MULTI-RACK PRODUCTION & FIXED-MILESTONE FFP",
+      "vehicle": "10 U.S.C. 4022 Prototype/Production OTA / 42 U.S.C. 7256(a) / Enterprise Master License",
+      "scope": "Multi-rack production deployment license (--license-key SPEC-ENT), split-sovereign Mode-E & custom silicon integration"
     }
   ]
 }

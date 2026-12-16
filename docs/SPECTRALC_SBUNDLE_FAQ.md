@@ -1,8 +1,8 @@
 # `spectralc v1.0.0` & 256-Byte `.sbundle` Technical & Procurement FAQ
 
-**Entity:** Spectral Systems LLC (Virginia Beach, VA)
+**Entity:** Spectral Systems LLC (United States)
 **Identifiers:** CAGE `268E1` | SAM.gov UEI `VTP2JPCJU3D9` | Virginia eVA `VA10140357`
-**Canonical Monograph:** Eric C. Murphy, *Finite Fields Forever* (`Murphy_2026_Finite_Fields_Forever.pdf`, DOI: `10.5281/zenodo.24047902`)
+**Canonical Monograph:** Spectral Systems LLC, *Finite Fields Forever* (`Murphy_2026_Finite_Fields_Forever.pdf`, DOI: `10.5281/zenodo.24047902`)
 **Patent & Data Rights Posture:** All Patents Pending | DFARS `252.227-7018`
 
 ---

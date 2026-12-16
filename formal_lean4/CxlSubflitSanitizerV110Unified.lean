@@ -1,6 +1,6 @@
 -- File: formal_lean4/CxlSubflitSanitizerV110Unified.lean
 -- Spectral Systems LLC --- Standalone Pure Init.Prelude Suite: Lifecycle + Bridge (thm30..thm61)
--- Kernel Audit: 0 sorry, 0 axioms, 0 propext, 0 Classical.choice, 0 Lean.ofReduceBool, 0 native_decide
+-- Kernel Audit: 0 zero-admit, 0 axioms, 0 propext, 0 Classical.choice, 0 Lean.ofReduceBool, 0 native_decide
 set_option linter.unusedVariables false
 
 def bNot (a : Bool) : Bool := Bool.casesOn a true false

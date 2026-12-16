@@ -1,9 +1,9 @@
 {
-  "schema": "[https://spectralsystems.org/schemas/sbundle-v1.0.0.json](https://spectralsystems.org/schemas/sbundle-v1.0.0.json)",
-  "compiler": "spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
+  "schema": "https://spectralsystems.org/schemas/sbundle-v1.1.0.json",
+  "compiler": "spectralc v1.1.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
   "vendor": {
     "entity": "Spectral Systems LLC",
-    "location": "Virginia Beach, VA",
+    "location": "United States",
     "cage": "268E1",
     "sam_uei": "VTP2JPCJU3D9",
     "virginia_eva": "VA10140357",
@@ -14,12 +14,12 @@
   "cots_sku": "SKU-1V ($9,850 VA eVA Micro-SWaM) / Enterprise Utility VPP ($150,000/yr)",
   "buyer_roi_headline": "Shaves 8.01-39.44 MW ($5.6M-$27.6M/yr per 10,000 racks) via E8M0 43.75% bandwidth/toggle reduction + ARVALID=0 pre-controller row-buffer suppression under Dominion Schedule GS-5 & PJM 12CP.",
   "scope_and_price_paid": "E8M0 clamp zeroes low 7 BF16 mantissa bits during 14:00-21:00 curtailment windows (~0.1-0.4% batch perplexity delta) while preserving BF16 on tier-0 cohorts; upward 0->1 arena restoration requires physical Cold-POR or shadow epoch swap.",
-  "studio_permalink": "[https://spectralsystems.org/compiler.html#profile=](https://spectralsystems.org/compiler.html#profile=)dominion-gs5-curtailment&racks=10000",
-  "license_mode": "ENTERPRISE_MULTI_RACK",
-  "license_id": "SPEC-ENT-DOMINION-VA-001",
+  "studio_permalink": "https://spectralsystems.org/compiler.html#profile=dominion-gs5-curtailment&racks=1",
+  "license_mode": "EVAL_1NODE_10K_BURSTS",
+  "license_id": "UNLICENSED-EVAL-1NODE",
   "clean_room_warrant": "Clean-Room 35 U.S.C. 284 Non-Contamination Warrant: compiled solely from public interface specifications and Spectral Systems original finite-field algebra; compiler outputs (.sbundle/.h/.svh/.lean/.json) carry 100% GCC/LLVM-style user ownership pass-through.",
   "bar0_sha256_fips180_4": "6877d90a3b138df8f2a9895031cce6db27bf7e5139089334e451f4d6243a8f59",
-  "mldsa87_envelope_commitment": "02299118e71aa5a297b4cfa1d8bed43f183aff4af14dc87d64d27eca816bac77",
+  "pqc_detached_envelope_commitment_sha384": "53ab0e0c1eadbf7bc3424bfe2b4863d9cc160584e145e3b1ceede78994635af7cede69d6c9c3a51f5cce3f4653e23efb",
   "submode": "11 Dual-Bank Vieta V.2 Shadow Bezout (thm20, thm35)",
   "mantissa_clamp": "01 E8M0 9-bit (0x3F80, 43.75% toggle shave)",
   "active_vieta_degree_d_rev": 6,
@@ -28,12 +28,12 @@
   "causal_workflow_dag": "pjm_12cp_signal->gs5_curtail_arm->e8m0_clamp_commit",
   "utility_mv_telemetry_thm6_3": {
     "methodology": "Monograph Theorem 6.3 + LBNL-2001637 + Dominion Energy Schedule GS-5 + PJM 12CP + Virginia RGGI",
-    "racks_modeled": 10000,
-    "mw_shaved_range": [8.0100, 39.4400],
-    "gwh_saved_annual_range": [20.4656, 100.7692],
-    "cooling_water_gallons_annual_range": [9721136.2, 47865370.0],
-    "virginia_rggi_tco2e_avoided_range": [7879.24, 38796.14],
-    "annual_usd_savings_range": [5607000.00, 27608000.00]
+    "racks_modeled": 1,
+    "mw_shaved_range": [0.0008, 0.0039],
+    "gwh_saved_annual_range": [0.0020, 0.0101],
+    "cooling_water_gallons_annual_range": [972.1, 4786.5],
+    "virginia_rggi_tco2e_avoided_range": [0.79, 3.88],
+    "annual_usd_savings_range": [560.70, 2760.80]
   },
   "bar0_registers_128b": [
     {"offset": "0x00", "name": "CSR_SPATIAL_COARSE", "value": "0xFFFFFFFF0000FFFF", "summary": "Cold-POR 64b coarse 512-MB arena mask p_{s,coarse}; bitwise AND ratchet M(t+1)=M(t)&w (thm02)"},
@@ -51,6 +51,6 @@
     {"offset": "0x60", "name": "CSR_FINE_COHORT_BK", "value": "0x00004C5ACD7F3F7D", "summary": "Dual-banked fine cohort mask AG(2,8) Steiner (thm17) or GF(2^8)[Z] Vieta sigma_8..sigma_1 (thm20)"},
     {"offset": "0x68", "name": "CSR_TIME_WHEEL_64", "value": "0xFFFFFFFFFFFFFFFE", "summary": "Autonomous 64-bucket O(1) TTL lease timing wheel p_{t,fine}[63:0] (132,600 4-KB cohorts)"},
     {"offset": "0x70", "name": "CSR_SPID_LIVE_MAP", "value": "0xFFFFFFFFFFFFFFEB", "summary": "Cold-POR 64-tenant live SPID authorization bitmap (0xFFFFFFFFFFFFFFEB revoking SPIDs 2 & 4)"},
-    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x000C40003F8000A5", "summary": " fine submode (0..3); 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
+    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x000C40003F8000A5", "summary": "[51:50] fine submode (0..3); [47:46] 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
   ]
 }

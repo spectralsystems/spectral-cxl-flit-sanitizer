@@ -1,10 +1,10 @@
 # DOE Genesis Mission (ASSP / AmSC) Alignment & Statutory Contracting Officer Schedule
 
 - **Legal Entity:** Spectral Systems LLC (United States, United States) — 100% U.S.-Owned Small Business & Non-Traditional Defense Contractor (NTDC)
-- **Principal Investigator:** Eric C. Murphy (`eric@spectralsystems.org`) — U.S. Citizen, Sole Human Inventor (37 C.F.R. § 1.41 / 90 FR 54636)
+- **Principal Investigator:** Spectral Systems LLC (`admin@spectralsystems.org`) — U.S. Citizen, Sole Human Inventor (37 C.F.R. § 1.41 / 90 FR 54636)
 - **Academic Collaborator / Co-PI (Multilevel Operator Splitting & Applied Mathematics):** Dr. Yuesheng Xu (Department of Mathematics, Old Dominion University, United States)
 - **Federal Procurement Identifiers:** SAM.gov UEI: `VTP2JPCJU3D9` | DLA CAGE: `268E1` | VA eVA: `VA10140357` / `SUP373159` | USPTO Customer No. `Pending` (**19 Pending U.S. Provisional Patent Applications (All Patents Pending)**)
-- **System Under Attestation:** **KERNEL ZERO v1.0.0** (`338.8 MHz` Routed `xcvu47p` / `0.124 ns` 7nm ASIC / `30` Zero-Axiom Lean 4 Theorems / `0 BRAM`)
+- **System Under Attestation:** **KERNEL ZERO v1.0.0** (`338.8 MHz` Routed `xcvu47p` / `0.124 ns` 7nm ASIC / `123` Zero-Axiom `Init.Prelude` Lean 4 Theorems (`99 Core + 12 Law V + 12 Law VI`) / `0 BRAM`)
 
 ---
 
@@ -22,21 +22,21 @@ In direct support of the White House *Launching the Genesis Mission* Executive O
 
 ---
 
-## 2. Pre-Award Statutory Data Rights Assertion Schedule (`DFARS 252.227-7017` / `252.227-7018` & `DEAR 952.227-14`)
+## 2. Pre-Award Statutory Data Rights Assertion Schedule (`DFARS 252.227-7017` / `252.227-7018` & `DEAR 48 C.F.R. 952.227-14 (Alternates II & III + 20-Year SBIR Protected Rights, 35 U.S.C. 202 Private-Expense Exclusion, 10 C.F.R. Part 810 & DOE Order 486.1A)`)
 
 For the immediate convenience of DoD Contracting Officers (KOs), DARPA Agreement Officers (AOs), and DOE Contracting/Grants Officers, Spectral Systems LLC provides the following statutory pre-award assertion schedule distinguishing public evaluation artifacts from air-gapped background IP:
 
 | Technical Data or Computer Software to be Furnished | Basis for Assertion | Asserted Rights Category | Name of Person / Entity Asserting Restrictions |
 | :--- | :--- | :--- | :--- |
-| **1. Public Formal Verification & Attestation Ledger**<br>(`formal_lean4/CxlSubflitSanitizerFormal.lean`, `registers/*`, `sim/cxl_subflit_sanitizer_twin.py`, `reports_public/*.rpt`) | Developed exclusively at private expense; published for federal evaluation & mathematical verification (`15 C.F.R. § 734.3(b)(3)`) | **Public Evaluation / Government Purpose Inspection Rights** (Subject to 19 Pending U.S. Provisional Patent Applications) | Spectral Systems LLC (Eric C. Murphy, Principal Investigator) |
-| **2. Synthesizable SystemVerilog RTL Core & Enclave Wrappers**<br>(`cxl_subflit_slot_sanitizer_core.sv`, `cxl_subflit_sanitizer_enclave_top.sv`, Enclave RTL) | Developed exclusively at private expense prior to any federal contract/grant award (Verified via timestamped USPTO SHA-512 & Git SHA-256 ledgers) | **SBIR/STTR Data Rights (`DFARS 252.227-7018`) / Protected Rights (`DEAR 952.227-14`) / Limited & Restricted Rights** | Spectral Systems LLC (Eric C. Murphy, Principal Investigator) |
-| **3. Physical Implementation Scripts, Encrypted Netlists & Standard-Cell Timing Models**<br>(`*.dcp`, `*.lib`, `*.lef`, `*.def`, `*.gds` in Air-Gapped Vault `02_Hardware_RTL_and_Constraints\`) | Developed exclusively at private expense | **SBIR/STTR Data Rights (`DFARS 252.227-7018`) / Limited Rights** | Spectral Systems LLC (Eric C. Murphy, Principal Investigator) |
+| **1. Public Formal Verification & Attestation Ledger**<br>(`formal_lean4/CxlSubflitSanitizerFormal.lean`, `registers/*`, `sim/cxl_subflit_sanitizer_twin.py`, `reports_public/*.rpt`) | Developed exclusively at private expense; published for federal evaluation & mathematical verification (`15 C.F.R. § 734.3(b)(3)`) | **Public Evaluation / Government Purpose Inspection Rights** (Subject to 19 Pending U.S. Provisional Patent Applications) | Spectral Systems LLC (Spectral Systems LLC, Principal Investigator) |
+| **2. Synthesizable SystemVerilog RTL Core & Enclave Wrappers**<br>(`cxl_subflit_slot_sanitizer_core.sv`, `cxl_subflit_sanitizer_enclave_top.sv`, Enclave RTL) | Developed exclusively at private expense prior to any federal contract/grant award (Verified via timestamped USPTO SHA-512 & Git SHA-256 ledgers) | **SBIR/STTR Data Rights (`DFARS 252.227-7018`) / Protected Rights (`DEAR 48 C.F.R. 952.227-14 (Alternates II & III + 20-Year SBIR Protected Rights, 35 U.S.C. 202 Private-Expense Exclusion, 10 C.F.R. Part 810 & DOE Order 486.1A)`) / Limited & Restricted Rights** | Spectral Systems LLC (Spectral Systems LLC, Principal Investigator) |
+| **3. Physical Implementation Scripts, Encrypted Netlists & Standard-Cell Timing Models**<br>(`*.dcp`, `*.lib`, `*.lef`, `*.def`, `*.gds` in Air-Gapped Vault `02_Hardware_RTL_and_Constraints\`) | Developed exclusively at private expense | **SBIR/STTR Data Rights (`DFARS 252.227-7018`) / Limited Rights** | Spectral Systems LLC (Spectral Systems LLC, Principal Investigator) |
 
 ---
 
 ## 3. Contracting Officer Responsibility, NSPM-33 & DOE RTES Attestation Checklist
 
 1. **Active Federal Registration (FAR 4.1102):** Spectral Systems LLC maintains active registration in the System for Award Management (`SAM.gov UEI: VTP2JPCJU3D9`, `DLA CAGE: 268E1`) and Virginia eVA (`VA10140357` / `SUP373159`) with zero exclusions or delinquencies.
-2. **Zero Foreign Ownership, Control, or Influence (FOCI) & DOE RTES / NSPM-33 Compliance:** Spectral Systems LLC is 100% domestically owned, controlled, and operated, USA by a sole U.S. Citizen Principal Investigator (Eric C. Murphy). Neither the entity nor its personnel participate in any Foreign Government-Sponsored Talent Recruitment Program or maintain financial ties to any Foreign Country of Concern (FCOC).
+2. **Zero Foreign Ownership, Control, or Influence (FOCI) & DOE RTES / NSPM-33 Compliance:** Spectral Systems LLC is 100% domestically owned, controlled, and operated, USA by a sole U.S. Citizen Principal Investigator (Spectral Systems LLC). Neither the entity nor its personnel participate in any Foreign Government-Sponsored Talent Recruitment Program or maintain financial ties to any Foreign Country of Concern (FCOC).
 3. **NDAA Section 889 Supply-Chain Representation (`FAR 52.204-24`, `52.204-25`, `52.204-26`):** Spectral Systems LLC does not use or provide covered telecommunications equipment or services as a substantial or essential component of any system.
-4. **Software Bill of Materials (EO 14028) & Zero-TCB Formal Proof Footprint:** A machine-readable **CycloneDX 1.5 SBOM** (`SBOM.cdx.json`) and cryptographic **SHA-256 Manifest** (`SBOM.cdx.json` / `TRL6_PUBLIC_VERIFICATION_RECEIPT.json`) are maintained at the repository root. `formal_lean4/CxlSubflitSanitizerFormal.lean` compiles all 30 Constructive Zero-Axiom Lean 4 Theorems (thm00..thm29: 20 Core Groups + 10 Structural Lemmas, 0 sorry, 0 axioms)
+4. **Software Bill of Materials (EO 14028) & Zero-TCB Formal Proof Footprint:** A machine-readable **CISA 2026 LMOTS-Signed CycloneDX 1.7 SBOM & CBOM** (`SBOM.cdx.json`) and cryptographic **SHA-256 Manifest** (`SBOM.cdx.json` / `TRL6_PUBLIC_VERIFICATION_RECEIPT.json`) are maintained at the repository root. `formal_lean4/CxlSubflitSanitizerFormal.lean` compiles all 123 Constructive Zero-Axiom Init.Prelude Lean 4 Theorems (99 Core Kernel Zero Headline Slots + 12 Law V Theorems thm74-thm85 + 12 Law VI Theorems thm86-thm97, 0 sorry, 0 axioms) with zero external Mathlib dependencies.

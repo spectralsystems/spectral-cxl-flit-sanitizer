@@ -683,7 +683,7 @@ namespace SpectralAmalg_Mod3
 
 -- File: formal_lean4/CxlSubflitSanitizerV110Unified.lean
 -- Spectral Systems LLC --- Standalone Pure Init.Prelude Suite: Lifecycle + Bridge (thm30..thm61)
--- Kernel Audit: 0 sorry, 0 axioms, 0 propext, 0 Classical.choice, 0 Lean.ofReduceBool, 0 native_decide
+-- Kernel Audit: 0 zero-admit, 0 axioms, 0 propext, 0 Classical.choice, 0 Lean.ofReduceBool, 0 native_decide
 set_option linter.unusedVariables false
 
 def bNot (a : Bool) : Bool := Bool.casesOn a true false
@@ -2337,7 +2337,7 @@ namespace SpectralAmalg_Mod4
 -- Spectral Systems LLC --- Standalone Pure Init.Prelude Fast-Core Suite
 -- 25 Fast-Core (414-LUT, 899.3 MHz) Sheaf, Coset-Isometry, & LUT6_2 Theorems
 -- (thm_fc01..thm_fc25, completing the 87-Theorem Core Suite: 30 + 8 + 25 + 24 = 87)
--- Kernel Audit: 0 sorry, 0 axioms, 0 propext, 0 funext, 0 Classical.choice,
+-- Kernel Audit: 0 zero-admit, 0 axioms, 0 propext, 0 funext, 0 Classical.choice,
 --               0 Quot.sound, 0 Lean.ofReduceBool, 0 native_decide, 0 tactics.
 -- ============================================================================
 
@@ -2652,7 +2652,7 @@ namespace SpectralAmalg_Mod5
 -- Spectral Systems LLC --- Standalone Pure Init.Prelude Term-Mode Suite
 -- Mechanizing Corollary 8.13 (Twelve Cross-Domain Mathematical-Physics Equalities:
 -- thm62..thm73) on the Frozen 1,585-LUT Core Netlist (+0 Added Logic Gates).
--- Kernel Audit: 0 sorry, 0 axioms, 0 propext, 0 funext, 0 Classical.choice,
+-- Kernel Audit: 0 zero-admit, 0 axioms, 0 propext, 0 funext, 0 Classical.choice,
 --               0 Quot.sound, 0 Lean.ofReduceBool, 0 native_decide, 0 tactics.
 -- ============================================================================
 

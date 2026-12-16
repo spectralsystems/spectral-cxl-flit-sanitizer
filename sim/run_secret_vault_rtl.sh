@@ -64,10 +64,10 @@ cnf_file.write_text(f'p cnf {vid - 1} {len(clauses)}' + NL_CH + NL_CH.join(claus
 dt_ms = (time.perf_counter() - t0) * 1000.0
 print(f'  [PASS] 5 Placed LUT6_2 Primitives (320/320 states) + 256-State GF(2^8) Vieta CNF Miter = UNSAT ({dt_ms:.2f} ms)')
 PYEOF
-if command -v cargo >/dev/null 2>&1 && [ -f spectralc/Cargo.toml ]; then
+if command -v cargo >/dev/null 2>&1 && [ -f compiler_spectralc/Cargo.toml ]; then
   echo '  [RUST SPECTRALC] Copying spectralc to /dev/shm and running cargo test...'
-  cp -r spectralc $SHM_DIR/spectralc
-  CARGO_TARGET_DIR=$SHM_DIR/cargo_target cargo test --manifest-path $SHM_DIR/spectralc/Cargo.toml --quiet
+  cp -r compiler_spectralc $SHM_DIR/spectralc
+  CARGO_TARGET_DIR=$SHM_DIR/cargo_target cargo test --manifest-path $SHM_DIR/compiler_spectralc/Cargo.toml --quiet
   echo '  [PASS] spectralc certifying compiler unit & soundness tests passed in /dev/shm.'
 fi
 if command -v helm >/dev/null 2>&1 && [ -d helm/spectral-operator ]; then

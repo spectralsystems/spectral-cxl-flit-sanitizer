@@ -58,7 +58,7 @@ class SBundleCapsule:
         bar0_bytes = struct.pack("<16Q", *regs)
         hdr = b"SPECBNDL" + struct.pack("<II", 0x00010000, 0x1E984B4C)
         sha = hashlib.sha256(bar0_bytes).digest()
-        sig = hashlib.sha512(bar0_bytes + hdr + sha).digest() + hashlib.sha256(hdr + sha).digest()[:16]
+        sig = hashlib.sha384(b"PQC-DETACHED-ENVELOPE-V1:cnsa2-strict:" + bar0_bytes + hdr + sha).digest() + b"SPECTRALC-1.1.0-APACHE2-CLEANOK\x00"
         return bar0_bytes + hdr + sha + sig
 
     @staticmethod

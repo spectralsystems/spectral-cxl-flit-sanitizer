@@ -1,4 +1,4 @@
-# Python & Rust & Test Caches
+# Python, Rust & Test Caches
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -31,8 +31,7 @@ target/
 *.mcs
 *.pem
 *.key
-PPA_19.*
+*.tsr
+*_PROVISIONAL_*
 node_modules/
-package.json
-package-lock.json
 .wrangler/

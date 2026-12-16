@@ -1,9 +1,9 @@
 {
-  "schema": "[https://spectralsystems.org/schemas/sbundle-v1.0.0.json](https://spectralsystems.org/schemas/sbundle-v1.0.0.json)",
-  "compiler": "spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
+  "schema": "https://spectralsystems.org/schemas/sbundle-v1.1.0.json",
+  "compiler": "spectralc v1.1.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
   "vendor": {
     "entity": "Spectral Systems LLC",
-    "location": "Virginia Beach, VA",
+    "location": "United States",
     "cage": "268E1",
     "sam_uei": "VTP2JPCJU3D9",
     "virginia_eva": "VA10140357",
@@ -14,12 +14,12 @@
   "cots_sku": "SKU-1A ($4,850 National Lab Academic) / SKU-1F ($14,850 DOE Lab GPC)",
   "buyer_roi_headline": "Hardware-enforced SKILL.md / ModCon capability boundary reclaiming 250 GB/rack of stranded CXL pooled HBM/DDR5 memory without hypervisor bounce.",
   "scope_and_price_paid": "BF12 clamp trims low 4 BF16 mantissa bits on cross-pod gradient synchronization; per-bank Vieta V.1 caps algebraic cohort revocations at d_rev <= 8 roots before requiring coarse mask aggregation.",
-  "studio_permalink": "[https://spectralsystems.org/compiler.html#profile=](https://spectralsystems.org/compiler.html#profile=)genesis-modcon&racks=1",
+  "studio_permalink": "https://spectralsystems.org/compiler.html#profile=genesis-modcon&racks=1",
   "license_mode": "EVAL_1NODE_10K_BURSTS",
   "license_id": "UNLICENSED-EVAL-1NODE",
   "clean_room_warrant": "Clean-Room 35 U.S.C. 284 Non-Contamination Warrant: compiled solely from public interface specifications and Spectral Systems original finite-field algebra; compiler outputs (.sbundle/.h/.svh/.lean/.json) carry 100% GCC/LLVM-style user ownership pass-through.",
   "bar0_sha256_fips180_4": "3135455178106caaec586559e592c64d0879ab5308b1157477e12899be334339",
-  "mldsa87_envelope_commitment": "8cff7865e3600d209760ed9f85ca24441ccad762d68a5308f8c01a89e369805d",
+  "pqc_detached_envelope_commitment_sha384": "c6985d8de6f4fafd86a6cca3f9bfa35367152577cfa416f4fe8f574973f64eb698024817e45018b1bfde22053751a64e",
   "submode": "01 Vieta V.1 Single-Bank GF(2^8)[Z] (thm20)",
   "mantissa_clamp": "10 BF12 12-bit (0xFFF8, 25.00% toggle shave)",
   "active_vieta_degree_d_rev": 6,
@@ -51,6 +51,6 @@
     {"offset": "0x60", "name": "CSR_FINE_COHORT_BK", "value": "0x00004C5ACD7F3F7D", "summary": "Dual-banked fine cohort mask AG(2,8) Steiner (thm17) or GF(2^8)[Z] Vieta sigma_8..sigma_1 (thm20)"},
     {"offset": "0x68", "name": "CSR_TIME_WHEEL_64", "value": "0xFFFFFFFFFFFFFFF0", "summary": "Autonomous 64-bucket O(1) TTL lease timing wheel p_{t,fine}[63:0] (132,600 4-KB cohorts)"},
     {"offset": "0x70", "name": "CSR_SPID_LIVE_MAP", "value": "0xFFFFFFFFFFFFFFEB", "summary": "Cold-POR 64-tenant live SPID authorization bitmap (0xFFFFFFFFFFFFFFEB revoking SPIDs 2 & 4)"},
-    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x00048000FFF800A5", "summary": " fine submode (0..3); 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
+    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x00048000FFF800A5", "summary": "[51:50] fine submode (0..3); [47:46] 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
   ]
 }

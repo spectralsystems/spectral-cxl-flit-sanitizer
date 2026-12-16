@@ -1471,7 +1471,7 @@
         quotePre.textContent =
           'RFQ / COTS PROCUREMENT MEMO -- SPECTRAL SYSTEMS LLC\n' +
           '------------------------------------------------------------------------\n' +
-          'Vendor:       Spectral Systems LLC (Founder: Eric C. Murphy)\n' +
+          'Vendor:       Spectral Systems LLC (Founder: Spectral Systems LLC)\n' +
           'Identifiers:  CAGE: 268E1 | SAM.gov UEI: VTP2JPCJU3D9\n' +
           'Customer:     ' + agency + '\n' +
           'Selected SKU: ' + tierSel.options[tierSel.selectedIndex].text + '\n' +

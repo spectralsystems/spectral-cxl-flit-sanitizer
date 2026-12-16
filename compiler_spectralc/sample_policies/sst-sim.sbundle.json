@@ -1,9 +1,9 @@
 {
-  "schema": "[https://spectralsystems.org/schemas/sbundle-v1.0.0.json](https://spectralsystems.org/schemas/sbundle-v1.0.0.json)",
-  "compiler": "spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
+  "schema": "https://spectralsystems.org/schemas/sbundle-v1.1.0.json",
+  "compiler": "spectralc v1.1.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
   "vendor": {
     "entity": "Spectral Systems LLC",
-    "location": "Virginia Beach, VA",
+    "location": "United States",
     "cage": "268E1",
     "sam_uei": "VTP2JPCJU3D9",
     "virginia_eva": "VA10140357",
@@ -14,12 +14,12 @@
   "cots_sku": "SKU-1A ($4,850 Research Lab) / SKU-1F ($14,850 Sandia/LBNL Co-Design)",
   "buyer_roi_headline": "Verified across 300,000 CXL flit slots: 8.0 ns vs 184.2 ns P99.99 tail latency and 99.20% vs 48.90% benign tenant goodput under noisy-neighbor flood.",
   "scope_and_price_paid": "Surgical per-slot CXL_NOP substitution preserves link credits (CSR 0x28 == CSR 0x30) at the cost of fixed 4-cycle pipeline latency on every CXL.mem slot regardless of hit or miss.",
-  "studio_permalink": "[https://spectralsystems.org/compiler.html#profile=](https://spectralsystems.org/compiler.html#profile=)sst-sim&racks=1",
+  "studio_permalink": "https://spectralsystems.org/compiler.html#profile=sst-sim&racks=1",
   "license_mode": "EVAL_1NODE_10K_BURSTS",
   "license_id": "UNLICENSED-EVAL-1NODE",
   "clean_room_warrant": "Clean-Room 35 U.S.C. 284 Non-Contamination Warrant: compiled solely from public interface specifications and Spectral Systems original finite-field algebra; compiler outputs (.sbundle/.h/.svh/.lean/.json) carry 100% GCC/LLVM-style user ownership pass-through.",
   "bar0_sha256_fips180_4": "d4a060c5ed9d885bb9654e2ea03bc5a63bea8993a5462779a4c4654b5ab7166d",
-  "mldsa87_envelope_commitment": "2ca3c9c661a714f15e462602f2bfb29d67a76e3ec300e6ebd63f056b0fcdf209",
+  "pqc_detached_envelope_commitment_sha384": "98e6ca712b2a01013eb8d6bd203f0cefd224dd874fed13ee627df883503be72d8ef397d1cc80ca4908635916e95143ed",
   "submode": "11 Dual-Bank Vieta V.2 Shadow Bezout (thm20, thm35)",
   "mantissa_clamp": "01 E8M0 9-bit (0x3F80, 43.75% toggle shave)",
   "active_vieta_degree_d_rev": 6,
@@ -51,6 +51,6 @@
     {"offset": "0x60", "name": "CSR_FINE_COHORT_BK", "value": "0x00004C5ACD7F3F7D", "summary": "Dual-banked fine cohort mask AG(2,8) Steiner (thm17) or GF(2^8)[Z] Vieta sigma_8..sigma_1 (thm20)"},
     {"offset": "0x68", "name": "CSR_TIME_WHEEL_64", "value": "0xFFFFFFFFFFFFFFFE", "summary": "Autonomous 64-bucket O(1) TTL lease timing wheel p_{t,fine}[63:0] (132,600 4-KB cohorts)"},
     {"offset": "0x70", "name": "CSR_SPID_LIVE_MAP", "value": "0xFFFFFFFFFFFFFFEB", "summary": "Cold-POR 64-tenant live SPID authorization bitmap (0xFFFFFFFFFFFFFFEB revoking SPIDs 2 & 4)"},
-    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x000C40003F8000A5", "summary": " fine submode (0..3); 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
+    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x000C40003F8000A5", "summary": "[51:50] fine submode (0..3); [47:46] 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
   ]
 }

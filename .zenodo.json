@@ -1,12 +1,12 @@
 {
   "title": "Finite Fields Forever: Assured Memory Isolation in a Single Logic Gate",
-  "version": "v1",
+  "version": "v1.1.0",
   "upload_type": "publication",
   "publication_type": "preprint",
   "license": "Apache-2.0",
   "creators": [
     {
-      "name": "Murphy, Eric",
+      "name": "Spectral Systems LLC",
       "affiliation": "Spectral Systems LLC"
     }
   ],
@@ -20,7 +20,8 @@
     "Lean 4",
     "Formal Verification",
     "Finite Fields",
-    "Kernel Zero"
+    "Kernel Zero",
+    "Post-Quantum Cryptography"
   ],
   "related_identifiers": [
     {
@@ -29,17 +30,22 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://spectralsystems.org/preprint_Murphy_v1.pdf",
+      "identifier": "https://spectralsystems.org/Murphy_2026_Finite_Fields_Forever.pdf",
       "relation": "isIdenticalTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/spectralsystems/spectral-cxl-flit-sanitizer",
+      "identifier": "https://spectralsystems.org/Murphy_2026_Everlasting_Light_Cones.pdf",
       "relation": "isSupplementedBy",
       "scheme": "url"
     },
     {
-      "identifier": "https://spectralsystems.org/Murphy_2026_Everlasting_Light_Cones.pdf",
+      "identifier": "https://spectralsystems.org/Murphy_2026_Ones_Without_Remainder.pdf",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/spectralsystems/spectral-cxl-flit-sanitizer",
       "relation": "isSupplementedBy",
       "scheme": "url"
     }

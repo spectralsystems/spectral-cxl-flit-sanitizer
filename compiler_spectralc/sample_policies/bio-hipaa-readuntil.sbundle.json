@@ -1,9 +1,9 @@
 {
-  "schema": "[https://spectralsystems.org/schemas/sbundle-v1.0.0.json](https://spectralsystems.org/schemas/sbundle-v1.0.0.json)",
-  "compiler": "spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
+  "schema": "https://spectralsystems.org/schemas/sbundle-v1.1.0.json",
+  "compiler": "spectralc v1.1.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
   "vendor": {
     "entity": "Spectral Systems LLC",
-    "location": "Virginia Beach, VA",
+    "location": "United States",
     "cage": "268E1",
     "sam_uei": "VTP2JPCJU3D9",
     "virginia_eva": "VA10140357",
@@ -14,12 +14,12 @@
   "cots_sku": "SKU-1A ($4,850 Academic Medical P-Card) / SKU-1F ($14,850 NIH/HHS GPC)",
   "buyer_roi_headline": "Wire-rate Read-Until cohort ejection across 132,600 4-KB cohorts with 0.000 bits Shannon egress leakage verified in CSR 0x58 (thm04).",
   "scope_and_price_paid": "Stealth Zero-Fill irreversibly scrubs rejected human-host/PII squiggle payloads inline before DRAM commit; raw unredacted squiggles cannot be recovered downstream.",
-  "studio_permalink": "[https://spectralsystems.org/compiler.html#profile=](https://spectralsystems.org/compiler.html#profile=)bio-hipaa-readuntil&racks=1",
+  "studio_permalink": "https://spectralsystems.org/compiler.html#profile=bio-hipaa-readuntil&racks=1",
   "license_mode": "EVAL_1NODE_10K_BURSTS",
   "license_id": "UNLICENSED-EVAL-1NODE",
   "clean_room_warrant": "Clean-Room 35 U.S.C. 284 Non-Contamination Warrant: compiled solely from public interface specifications and Spectral Systems original finite-field algebra; compiler outputs (.sbundle/.h/.svh/.lean/.json) carry 100% GCC/LLVM-style user ownership pass-through.",
   "bar0_sha256_fips180_4": "4a27f6a83d25b22fbea87195e3e9a7d370dd96dad9e7d4170fb17bc2b4ef2f0f",
-  "mldsa87_envelope_commitment": "0a39243616efd75fa8b7f4308fd6c719d52b389793e31d15e5cf0200fd3c1c14",
+  "pqc_detached_envelope_commitment_sha384": "0a7e39d110a1bc411b022a4364057a252f00475326fef2c4748aecc1b22fa6f6773c265eb2202800e8036fdcd937ecbb",
   "submode": "01 Vieta V.1 Single-Bank GF(2^8)[Z] (thm20)",
   "mantissa_clamp": "00 Zero-Fill (0x0000)",
   "active_vieta_degree_d_rev": 5,
@@ -51,6 +51,6 @@
     {"offset": "0x60", "name": "CSR_FINE_COHORT_BK", "value": "0x00000071175CBB94", "summary": "Dual-banked fine cohort mask AG(2,8) Steiner (thm17) or GF(2^8)[Z] Vieta sigma_8..sigma_1 (thm20)"},
     {"offset": "0x68", "name": "CSR_TIME_WHEEL_64", "value": "0xFFFFFFFFFFFFFFF8", "summary": "Autonomous 64-bucket O(1) TTL lease timing wheel p_{t,fine}[63:0] (132,600 4-KB cohorts)"},
     {"offset": "0x70", "name": "CSR_SPID_LIVE_MAP", "value": "0xFFFFFFFFFFFFFFEB", "summary": "Cold-POR 64-tenant live SPID authorization bitmap (0xFFFFFFFFFFFFFFEB revoking SPIDs 2 & 4)"},
-    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x00040000000000A5", "summary": " fine submode (0..3); 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
+    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x00040000000000A5", "summary": "[51:50] fine submode (0..3); [47:46] 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
   ]
 }

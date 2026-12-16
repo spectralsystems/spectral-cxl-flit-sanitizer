@@ -1,0 +1,140 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:54b0ec18-207f-568b-84eb-67fd13d6c395",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T19:35:54Z",
+    "lifecycles": [{"phase": "post-build"}],
+    "supplier": {"name": "Spectral Systems LLC", "url": ["https://spectralsystems.org"]},
+    "component": {
+      "type": "application",
+      "bom-ref": "cbom-root-kernel-zero-1.1.0",
+      "name": "kernel-zero-pqc-control-plane",
+      "version": "1.1.0",
+      "properties": [
+        {"name": "omb:m-26-15:pqcInventoryCompliant", "value": "true"},
+        {"name": "eo:14412:postQuantumReady", "value": "true"},
+        {"name": "cnssp:15:cnsa2Jan2027Gate", "value": "READY_ZERO_LEGACY_RSA_ECC"},
+        {"name": "pci-dss:v4.0.1:strongCryptography", "value": "true"},
+        {"name": "fips140-3:wireEntropyFaultImmunity", "value": "0 online RNG on 0.124ns LUT6_2 wire; immune to continuous RNG health-test wedge faults"},
+        {"name": "spectral:activePqcSuite", "value": "cnsa2-strict"},
+        {"name": "spectral:maskRomRsaEccRoots", "value": "0"},
+        {"name": "spectral:cmvpBoundary", "value": "Off-path userspace/HSM PQC verification prior to BAR0 MMIO write"}
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cbom-alg-mldsa87",
+      "name": "ML-DSA-87",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.19",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": ["keygen","sign","verify"],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cbom-alg-lms-sha256-m24-h20",
+      "name": "LMS-SHA256-M24-H20 / LM-OTS_SHA256_N32_W8",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.9.16.3.17",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": ["keygen","sign","verify"],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cbom-alg-slhdsa-shake256f",
+      "name": "SLH-DSA-SHAKE-256f",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.31",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": ["keygen","sign","verify"],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cbom-alg-mlkem1024",
+      "name": "ML-KEM-1024 (SP 800-227 Ephemeral Zeroized)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.4.3",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": ["keygen","encapsulate","decapsulate"],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cbom-alg-sha384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.2",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": ["digest"],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cbom-alg-shake256",
+      "name": "SHAKE-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.12",
+        "algorithmProperties": {
+          "primitive": "xof",
+          "cryptoFunctions": ["digest","kdf"],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cbom-proto-logical-and-combinator",
+      "name": "Spectral Logical-AND Hybrid PQC Attestation Combinator",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "relatedCryptographicAssets": [
+          {"type": "algorithm", "ref": "cbom-alg-mldsa87"},
+          {"type": "algorithm", "ref": "cbom-alg-lms-sha256-m24-h20"},
+          {"type": "algorithm", "ref": "cbom-alg-slhdsa-shake256f"},
+          {"type": "algorithm", "ref": "cbom-alg-mlkem1024"},
+          {"type": "algorithm", "ref": "cbom-alg-sha384"}
+        ]
+      }
+    }
+  ],
+  "signature": {
+    "algorithm": "LM-OTS_SHA256_N32_W8",
+    "pqcEnvelopePolicy": "CNSA-2.0-STRICT (ML-DSA-87 AND SP-800-208-LMS; 0 SLH-DSA)",
+    "keyId": "urn:spectralsystems:268E1:sp800-208:lmots-w8-q0",
+    "publicKey": {
+      "kty": "OKP",
+      "alg": "RFC8554-LMOTS-SHA256-N32-W8",
+      "hex": "000000045350454332363845314349534132362100000000b733fa71d9b9738cf6c18006b52adec135ebe81ce936b71bd8fecb1f4a01f820"
+    },
+    "signedPayloadSha384": "56240ba9538eedadc158e2881da947c90878797c60152d2a9358d77940a796e818406bf3178749fe448090cb8117006f",
+    "value": "000000049e3d6f18578e03145d42a7ded70fc84a3be7a2ac2077fb8d05f9b7c8c7d8728786b43c7c63e30268f2e96c5fe11d0f66cecd6c5865d4924dbc8f3845b14ea67bab958725dfd7a708040bdc4c24b0c6abdd8086cee283622bfecd183facc4f79c6e46fdce899564ea5c80ea7db6fe13a0dbcb6ae74f52ab4db95f0289e8157407c2f64f9c98a0ab2560bf0b220f557999f16d03dc9dfa9f1b98a83d7d9487c7dc45f5bfb74f585ef1fc4c005542ae375a8185ff8b3a86ade4f697136bbbbb1b0762a26bfd7103b77324eaf2984d1f7a8a3f690f1ab0a7a90cc0106eff60000fe1ebac6e6c45367ae7f33a19950fc835427c58649f480dc1398420e7685ea6dc3262911a67a2ef7f3c31aa407da97ded0dc01139fa4655418abf63ee551be12da6bc509214934645b3cb56000ea67d3012b6e018c0947214a5bd8ed65f80a5b216acb4ed60dfcaaf77c76bf4fa0dcfa5f4cedc89b94c4ae4f0b4c3da2e7eacfd6a744c9abadac0c4aeb403da6c30a6510e6f4414eadfd870691def57bf42c70282c8d5eb7d24e6523cdc923a67c6e6043d6a58c1fa788dddc54ea129d7fb4b1d2c878635935ee6252e6ad8a96b21654cd0b20583f5ef719920eaabc8fb976ce253213a94784bc6342bc19be3730ed8020657bd9db21fab5c4950b270f8cb0e52f74df6ada07eb76d4a54ee9aff8cde36c2ac4b81ec5aeedf6b18c1255a03a6a2b5c4997f5b9afc3e9a44988522202ddb9d5c26f0ec2cfb95aa01fd9ee3938b56b1530705523bc3cae643f865a3c8a76510235b5068285bdd16a3d3bb7dc1fa689842c55f25ad968c3097e36703b3172f53074ded47d7327dd3a344e1a74c5cdb2c9abbb22d1e64f71b076d374f6f88cf811be1ff7611adc29e70d53d8c766008b629cf1035742e73afdd0fe987561719ce297c2c16ac16e47eacc7d37be3c7489c889d9ddb112b086c20108da6ef96b910f3d184df6054c1b6756e9d1d147d47c722e16964956bdcd78a6f1205bd6edd7c5314d09cbdf262b2104d982b88239bbac289c3a72fc5f686a9bcdb894ba843b8c1498274c141de89e2d44b4f03adc2d51d198dc4656feffe61f8fabb76aa6aa32c2a8c63769e6cfe9f000f0518753ee605c9baadd42e095d4813f828ac5ced66a77888276e3f18f2c0f63b6351d61c6e064d196c508d42fbc41089e6a37511af749ab85a159fdbd4b289a1a160c46ce7bea7d23fed86ec78316adf506c15bb7e61be000c1d5a2c06edbef8b0900eb0ff89c7defa118f09938dade34977452e10b3554c716e9b15614bb7dac2b0cea32d5b05e4963ebf522ac118df25ea3b3cd8379e7ecbc6673450ecd4e7b66b65ee9d6658d42d5fd8a96c9fde90216498a794aacc81bf25e5f8bd95f59d7bda6f3fe5b5ad1177a334c12e3316911cd264a1f7af85672d2c3f4fdf7ca3895db940e8fa6f835d162e5738d4595c91afafbb4eaed69b911445bebd873965da0dbb7f980315eb24fd6d1e466feed3af3fd31af420c7e4ae27f8a81f833ee03ae53aa594ea1c0bedb377bb35ef608e243b6a96f3a36f0cbadbe25e91b3226ef013fce4bc78"
+  }
+}

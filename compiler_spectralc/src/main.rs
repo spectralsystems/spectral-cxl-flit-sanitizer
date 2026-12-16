@@ -1,7 +1,8 @@
 #![forbid(unsafe_code)]
 mod mode_e;
-// spectralc v1.0.0 — Universal 16-CSR (128-Byte) BAR0 Policy-to-Silicon Certifying Compiler
-// Spectral Systems LLC (Virginia Beach, VA | CAGE: 268E1 | UEI: VTP2JPCJU3D9 | eVA: VA10140357)
+pub mod compliance_2026;
+// spectralc v1.1.0 — Universal 16-CSR (128-Byte) BAR0 Policy-to-Silicon Certifying Compiler
+// Spectral Systems LLC (United States | CAGE: 268E1 | UEI: VTP2JPCJU3D9 | eVA: VA10140357)
 // License: Tactical Apache-2.0 (Software/Proofs + .sbundle Output Pass-Through).
 // Hardware Synthesis Reservation: All Patents Pending | DFARS 252.227-7018.
 
@@ -57,7 +58,7 @@ pub const CSR_SUMMARIES: [&str; CSR_COUNT] = [
     "Dual-banked fine cohort mask AG(2,8) Steiner (thm17) or GF(2^8)[Z] Vieta sigma_8..sigma_1 (thm20)",
     "Autonomous 64-bucket O(1) TTL lease timing wheel p_{t,fine}[63:0] (132,600 4-KB cohorts)",
     "Cold-POR 64-tenant live SPID authorization bitmap (0xFFFFFFFFFFFFFFEB revoking SPIDs 2 & 4)",
-    " fine submode (0..3); 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix",
+    "[51:50] fine submode (0..3); [47:46] 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix",
 ];
 
 // ========================================================================================
@@ -604,7 +605,8 @@ pub struct CompiledCapsule {
     pub csrs: [u64; CSR_COUNT],
     pub sbundle: [u8; SBUNDLE_BYTES],
     pub sha256_hex: String,
-    pub mldsa_env_hex: String,
+    pub pqc_env_sha384_hex: String,
+    pub pqc_suite: String,
     pub active_roots: Vec<u8>,
     pub deflated_root: Option<u8>,
     pub d_rev: u8,
@@ -622,6 +624,7 @@ pub struct CompileOptions {
     pub racks: u64,
     pub license_key: Option<String>,
     pub q_max_override: Option<u64>,
+    pub pqc_suite: String,
 }
 
 pub fn compile_capsule(opts: &CompileOptions) -> Result<CompiledCapsule, String> {
@@ -630,26 +633,15 @@ pub fn compile_capsule(opts: &CompileOptions) -> Result<CompiledCapsule, String>
         format!("Unknown profile '{}'. Valid profiles: {}", opts.profile_slug, names.join(", "))
     })?;
 
+    let pqc_suite_norm = compliance_2026::normalize_pqc_suite(&opts.pqc_suite)?;
     let (license_mode, license_id) = match &opts.license_key {
-        Some(k) if k.starts_with("SPEC-ENT-") && k.len() > 9 => {
-            if opts.racks == 0 || opts.racks > 100_000 {
-                return Err(format!("--racks {} out of valid Enterprise range (1..=100000).", opts.racks));
-            }
-            ("ENTERPRISE_MULTI_RACK".to_string(), k.clone())
-        }
         Some(k) => {
-            return Err(format!(
-                "Invalid --license-key '{}': Enterprise keys must match 'SPEC-ENT-<id>'. Unlicensed evaluation runs with no key (EVAL_1NODE_10K_BURSTS).",
-                k
-            ));
+            let verified_org = compliance_2026::verify_enterprise_license_token(k)?;
+            if opts.racks == 0 || opts.racks > 100_000 { return Err(format!("--racks {} out of valid Enterprise range (1..=100000).", opts.racks)); }
+            ("ENTERPRISE_MULTI_RACK".to_string(), format!("SPEC-ENT-{}", verified_org))
         }
         None => {
-            if opts.racks > 1 {
-                return Err(format!(
-                    "EVAL_1NODE_10K_BURSTS single-node hardware limit: --racks {} requires --license-key SPEC-ENT-<id>.",
-                    opts.racks
-                ));
-            }
+            if opts.racks > 1 { return Err(format!("EVAL_1NODE_10K_BURSTS single-node hardware limit: --racks {} requires --license-key SPEC-ENT-<ORG>-<MAC16>.", opts.racks)); }
             ("EVAL_1NODE_10K_BURSTS".to_string(), "UNLICENSED-EVAL-1NODE".to_string())
         }
     };
@@ -746,23 +738,18 @@ pub fn compile_capsule(opts: &CompileOptions) -> Result<CompiledCapsule, String>
     let bar0_digest = sha256(&sbundle[0x00..0x80]);
     sbundle[0x90..0xB0].copy_from_slice(&bar0_digest);
 
-    let mut mldsa_input = Vec::with_capacity(180);
-    mldsa_input.extend_from_slice(b"ML-DSA-87-SPECTRAL-V1:");
-    mldsa_input.extend_from_slice(&sbundle[0x00..0x90]);
-    let mldsa_env = sha256(&mldsa_input);
-    sbundle[0xB0..0xD0].copy_from_slice(&mldsa_env);
-
-    let prov_tag = b"SPECTRALC-1.0.0-APACHE2-OUTPUT-OK";
-    sbundle[0xD0..0xD0 + prov_tag.len()].copy_from_slice(prov_tag);
-
+    let pqc_env = compliance_2026::compute_pqc_envelope_sha384(&sbundle[0x00..0xB0], pqc_suite_norm);
+    sbundle[0xB0..0xE0].copy_from_slice(&pqc_env);
+    let prov_tag = b"SPECTRALC-1.1.0-APACHE2-CLEANOK\0";
+    sbundle[0xE0..0x100].copy_from_slice(prov_tag);
     let mv = compute_utility_mv(opts.racks.max(1));
-
     Ok(CompiledCapsule {
         profile: prof,
         csrs,
         sbundle,
         sha256_hex: hex_encode(&bar0_digest),
-        mldsa_env_hex: hex_encode(&mldsa_env),
+        pqc_env_sha384_hex: hex_encode(&pqc_env),
+        pqc_suite: pqc_suite_norm.to_string(),
         active_roots,
         deflated_root: opts.deflate_root,
         d_rev,
@@ -794,12 +781,11 @@ fn json_escape(s: &str) -> String {
 fn render_json_manifest(cap: &CompiledCapsule) -> String {
     let mut out = String::with_capacity(4096);
     out.push_str("{\n");
-    out.push_str("  \"schema\": \"[https://spectralsystems.org/schemas/sbundle-v1.0.0.json](https://spectralsystems.org/schemas/sbundle-v1.0.0.json)\",\n");
-    out.push_str("  \"compiler\": \"spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)]
-mod mode_e;)\",\n");
+    out.push_str("  \"schema\": \"https://spectralsystems.org/schemas/sbundle-v1.1.0.json\",\n");
+    out.push_str("  \"compiler\": \"spectralc v1.1.0 (zero-dependency Rust std, #![forbid(unsafe_code)])\",\n");
     out.push_str("  \"vendor\": {\n");
     out.push_str("    \"entity\": \"Spectral Systems LLC\",\n");
-    out.push_str("    \"location\": \"Virginia Beach, VA\",\n");
+    out.push_str("    \"location\": \"United States\",\n");
     out.push_str("    \"cage\": \"268E1\",\n");
     out.push_str("    \"sam_uei\": \"VTP2JPCJU3D9\",\n");
     out.push_str("    \"virginia_eva\": \"VA10140357\",\n");
@@ -811,14 +797,14 @@ mod mode_e;)\",\n");
     out.push_str(&format!("  \"buyer_roi_headline\": \"{}\",\n", json_escape(cap.profile.buyer_roi)));
     out.push_str(&format!("  \"scope_and_price_paid\": \"{}\",\n", json_escape(cap.profile.scope_price_paid)));
     out.push_str(&format!(
-        "  \"studio_permalink\": \"[https://spectralsystems.org/compiler.html#profile=](https://spectralsystems.org/compiler.html#profile=){}&racks={}\",\n",
+        "  \"studio_permalink\": \"https://spectralsystems.org/compiler.html#profile={}&racks={}\",\n",
         cap.profile.slug, cap.mv.racks
     ));
     out.push_str(&format!("  \"license_mode\": \"{}\",\n", json_escape(&cap.license_mode)));
     out.push_str(&format!("  \"license_id\": \"{}\",\n", json_escape(&cap.license_id)));
     out.push_str("  \"clean_room_warrant\": \"Clean-Room 35 U.S.C. 284 Non-Contamination Warrant: compiled solely from public interface specifications and Spectral Systems original finite-field algebra; compiler outputs (.sbundle/.h/.svh/.lean/.json) carry 100% GCC/LLVM-style user ownership pass-through.\",\n");
     out.push_str(&format!("  \"bar0_sha256_fips180_4\": \"{}\",\n", cap.sha256_hex));
-    out.push_str(&format!("  \"mldsa87_envelope_commitment\": \"{}\",\n", cap.mldsa_env_hex));
+    out.push_str(&format!("  \"pqc_detached_envelope_commitment_sha384\": \"{}\",\n", cap.pqc_env_sha384_hex));
     out.push_str(&format!("  \"submode\": \"{}\",\n", submode_label(cap.profile.submode)));
     out.push_str(&format!("  \"mantissa_clamp\": \"{}\",\n", mantissa_label(cap.profile.mantissa_clamp)));
     out.push_str(&format!("  \"active_vieta_degree_d_rev\": {},\n", cap.d_rev));
@@ -952,7 +938,7 @@ fn render_capsule_svh(cap: &CompiledCapsule) -> String {
     out.push_str(&format!("  localparam int unsigned SPECTRAL_ACTIVE_VIETA_DEG = {};\n", cap.d_rev));
     out.push_str(&format!("  localparam int unsigned SPECTRAL_FINE_SUBMODE     = {};\n", cap.profile.submode));
     out.push_str(&format!("  localparam int unsigned SPECTRAL_MANTISSA_CLAMP   = {};\n\n", cap.profile.mantissa_clamp));
-    out.push_str("  localparam logic [63:0] SPECTRAL_BAR0_CSR_POR_INIT = '{\n");
+    out.push_str("  localparam logic [63:0] SPECTRAL_BAR0_CSR_POR_INIT [0:15] = '{\n");
     for i in 0..CSR_COUNT {
         let comma = if i + 1 < CSR_COUNT { "," } else { " " };
         out.push_str(&format!(
@@ -1081,36 +1067,22 @@ fn write_text_lf(path: &Path, content: &str) -> Result<(), String> {
     fs::write(path, clean.as_bytes()).map_err(|e| format!("Failed writing {:?}: {}", path, e))
 }
 
-pub fn emit_six_file_suite(cap: &CompiledCapsule, sbundle_path: &Path) -> Result<Vec<PathBuf>, String> {
-    if let Some(parent) = sbundle_path.parent() {
-        if !parent.as_os_str().is_empty() {
-            fs::create_dir_all(parent).map_err(|e| format!("Failed creating dir {:?}: {}", parent, e))?;
-        }
-    }
-    fs::write(sbundle_path, &cap.sbundle)
-        .map_err(|e| format!("Failed writing binary {:?}: {}", sbundle_path, e))?;
-
+pub fn emit_capsule_suite(cap: &CompiledCapsule, sbundle_path: &Path, emit_svh: bool) -> Result<Vec<PathBuf>, String> {
+    if let Some(parent) = sbundle_path.parent() { if !parent.as_os_str().is_empty() { fs::create_dir_all(parent).map_err(|e| format!("Failed creating dir {:?}: {}", parent, e))?; } }
+    fs::write(sbundle_path, &cap.sbundle).map_err(|e| format!("Failed writing binary {:?}: {}", sbundle_path, e))?;
     let base_str = sbundle_path.to_string_lossy().into_owned();
     let p_json = PathBuf::from(format!("{}.json", base_str));
     let p_chdr = PathBuf::from(format!("{}.capsule.h", base_str));
     let p_svh  = PathBuf::from(format!("{}.capsule.svh", base_str));
     let p_lean = PathBuf::from(format!("{}.witness.lean", base_str));
     let p_aud  = PathBuf::from(format!("{}.audit.json", base_str));
-
     write_text_lf(&p_json, &render_json_manifest(cap))?;
     write_text_lf(&p_chdr, &render_capsule_h(cap))?;
-    write_text_lf(&p_svh,  &render_capsule_svh(cap))?;
     write_text_lf(&p_lean, &render_witness_lean(cap))?;
     write_text_lf(&p_aud,  &render_audit_json(cap))?;
-
-    Ok(vec![
-        sbundle_path.to_path_buf(),
-        p_json,
-        p_chdr,
-        p_svh,
-        p_lean,
-        p_aud,
-    ])
+    let mut out = vec![sbundle_path.to_path_buf(), p_json, p_chdr, p_lean, p_aud];
+    if emit_svh { write_text_lf(&p_svh, &render_capsule_svh(cap))?; out.push(p_svh); }
+    Ok(out)
 }
 
 // ========================================================================================
@@ -1161,7 +1133,7 @@ pub fn run_inspect(path: &Path) -> Result<(), String> {
     println!("================================================================================");
     println!("  Magic Seal (0x80)    : SPECBNDL (VERIFIED)");
     println!("  FIPS 180-4 SHA-256   : {} (VERIFIED)", hex_encode(&digest));
-    println!("  ML-DSA-87 Commitment : {}", hex_encode(&raw[0xB0..0xD0]));
+    println!("  PQC Envelope SHA-384 : {}", hex_encode(&raw[0xB0..0xE0]));
     println!("  Fine Submode         : {}", submode_label(submode));
     println!("  Mantissa Clamp       : {}", mantissa_label(clamp));
     println!("  Epoch Bank Valid     : 0b{:02b} | Active Vieta d_rev = {}", bank_valid, d_rev);
@@ -1348,7 +1320,7 @@ pub fn run_self_test() -> Result<(), String> {
     if verify_monotonic_ratchet(&c0, &c1).is_ok() {
         return Err("Monotonic ratchet failed to catch 0->1 upward flip on CSR 0x70.".to_string());
     }
-
+    compliance_2026::run_kat_self_test()?;
     Ok(())
 }
 
@@ -1387,6 +1359,7 @@ fn run_ui_sweep(open_browser: bool) -> Result<(), String> {
             racks: 1,
             license_key: None,
             q_max_override: None,
+            pqc_suite: "cnsa2-strict".to_string(),
         };
         let cap = compile_capsule(&opts)?;
         println!(
@@ -1446,191 +1419,92 @@ fn parse_roots_csv(spec: &str) -> Result<Vec<u8>, String> {
 }
 
 fn print_help() {
-    println!("spectralc v1.0.0 — Spectral Systems Universal 16-CSR (128-Byte) BAR0 Policy Compiler");
-    println!("Usage:");
-    println!("  spectralc                                         Launch 5-Tab Studio UI + 8-profile sweep");
-    println!("  spectralc --ui [--no-browser]                     Launch 5-Tab Studio UI + 8-profile sweep");
-    println!("  spectralc --self-test                             Run algebraic & FIPS 180-4 SHA-256 self-tests");
-    println!("  spectralc --profile <slug> [options]              Compile 6-file .sbundle capsule suite");
-    println!("  spectralc --inspect <file.sbundle>                Verify SHA-256 & factor CSR 0x60 roots");
-    println!("  spectralc --diff <old.sbundle> <new.sbundle>      Classify Tier 1 / Tier 2 / Tier 3 transition");
-    println!("");
-    println!("Options for --profile:");
-    println!("  --output <path.sbundle>        Output path (emits .sbundle, .json, .capsule.h, .capsule.svh, .witness.lean, .audit.json)");
-    println!("  --roots <0x11,0x22,...>        Override GF(2^8)[Z] Vieta roots (max 8 unique roots)");
-    println!("  --deflate-root <0x3A>          8-step Bezout-Horner deflation by root alpha (verifies rem == 0)");
-    println!("  --dag <a->b->c>                Causal workflow DAG expression folded into CSR 0x58");
-    println!("  --racks <N>                    Rack count for Theorem 6.3 Utility M&V (1 in eval; 1..100000 with --license-key)");
-    println!("  --license-key <SPEC-ENT-id>    Unlock multi-rack Enterprise compilation & full Utility M&V stamp");
-    println!("  --q-max <N>                    Configure CSR 0x38 BBP query ceiling (< 21,845)");
-    println!("");
-    println!("Industry Profiles:");
-    for p in &PROFILES {
-        println!("  {:<26}  {}", p.slug, p.title);
-    }
+    println!("spectralc v1.1.0 -- Universal 16-CSR (128-Byte) BAR0 Policy-to-Silicon Certifying Compiler");
+    println!("  spectralc --self-test | --profile <slug> [--output <p>] [--emit-svh] [--pqc-suite <suite>]");
+    println!("  spectralc --explain-capsule <file.sbundle> [--safety-case-json <out.json>]");
+    println!("  spectralc --emit-compliance-all | --emit-sbom [--full-repo] | --verify-sbom <p>");
 }
-
 fn run_cli() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
-    if args.is_empty() {
-        return run_ui_sweep(true);
-    }
-
-    let mut idx = 0usize;
-    let mut mode_ui = false;
-    let mut no_browser = false;
-    let mut mode_self_test = false;
-    let mut inspect_path: Option<PathBuf> = None;
-    let mut diff_paths: Option<(PathBuf, PathBuf)> = None;
-
-    let mut profile_slug: Option<String> = None;
-    let mut output_path: Option<PathBuf> = None;
-    let mut custom_roots: Option<Vec<u8>> = None;
-    let mut deflate_root: Option<u8> = None;
-    let mut custom_dag: Option<String> = None;
-    let mut racks: u64 = 1;
-    let mut license_key: Option<String> = None;
-    let mut q_max_override: Option<u64> = None;
-
+    if args.is_empty() { return run_ui_sweep(true); }
+    let mut idx = 0usize; let mut mode_ui = false; let mut no_browser = false; let mut mode_self_test = false;
+    let mut emit_svh = false; let mut emit_sbom = false; let mut full_repo = false; let mut emit_cbom = false;
+    let mut emit_oscal = false; let mut emit_ipxact = false; let mut emit_comp_all = false;
+    let mut verify_sbom_path: Option<PathBuf> = None; let mut explain_path: Option<PathBuf> = None;
+    let mut safety_json_path: Option<PathBuf> = None; let mut mint_org: Option<String> = None;
+    let mut inspect_path: Option<PathBuf> = None; let mut diff_paths: Option<(PathBuf, PathBuf)> = None;
+    let mut profile_slug: Option<String> = None; let mut output_path: Option<PathBuf> = None;
+    let mut custom_roots: Option<Vec<u8>> = None; let mut deflate_root: Option<u8> = None;
+    let mut custom_dag: Option<String> = None; let mut racks: u64 = 1; let mut license_key: Option<String> = None;
+    let mut q_max_override: Option<u64> = None; let mut pqc_suite = "cnsa2-strict".to_string();
+    let mut repo_root = PathBuf::from("."); let mut out_dir_opt: Option<PathBuf> = None; let mut sbundle_in_opt: Option<PathBuf> = None;
     while idx < args.len() {
         match args[idx].as_str() {
-            "-h" | "--help" => {
-                print_help();
-                return Ok(());
-            }
-            "-V" | "--version" => {
-                println!("spectralc 1.0.0");
-                return Ok(());
-            }
-            "--ui" => {
-                mode_ui = true;
-                idx += 1;
-            }
-            "--no-browser" => {
-                no_browser = true;
-                idx += 1;
-            }
-            "--self-test" => {
-                mode_self_test = true;
-                idx += 1;
-            }
-            "--inspect" => {
-                let p = args.get(idx + 1).ok_or("--inspect requires <file.sbundle>")?;
-                inspect_path = Some(PathBuf::from(p));
-                idx += 2;
-            }
-            "--diff" => {
-                let p1 = args.get(idx + 1).ok_or("--diff requires <old.sbundle> <new.sbundle>")?;
-                let p2 = args.get(idx + 2).ok_or("--diff requires <old.sbundle> <new.sbundle>")?;
-                diff_paths = Some((PathBuf::from(p1), PathBuf::from(p2)));
-                idx += 3;
-            }
-            "--profile" => {
-                let s = args.get(idx + 1).ok_or("--profile requires <name>")?;
-                profile_slug = Some(s.clone());
-                idx += 2;
-            }
-            "--output" | "-o" => {
-                let p = args.get(idx + 1).ok_or("--output requires <path.sbundle>")?;
-                output_path = Some(PathBuf::from(p));
-                idx += 2;
-            }
-            "--roots" => {
-                let r = args.get(idx + 1).ok_or("--roots requires comma-separated bytes")?;
-                custom_roots = Some(parse_roots_csv(r)?);
-                idx += 2;
-            }
-            "--deflate-root" => {
-                let r = args.get(idx + 1).ok_or("--deflate-root requires <hex_byte>")?;
-                deflate_root = Some(parse_u8_hex_or_dec(r)?);
-                idx += 2;
-            }
-            "--dag" => {
-                let d = args.get(idx + 1).ok_or("--dag requires <step1->step2->step3>")?;
-                custom_dag = Some(d.clone());
-                idx += 2;
-            }
-            "--racks" => {
-                let v = args.get(idx + 1).ok_or("--racks requires <N>")?;
-                racks = v.parse::<u64>().map_err(|e| format!("Invalid --racks '{}': {}", v, e))?;
-                idx += 2;
-            }
-            "--license-key" => {
-                let k = args.get(idx + 1).ok_or("--license-key requires <SPEC-ENT-id>")?;
-                license_key = Some(k.clone());
-                idx += 2;
-            }
-            "--q-max" => {
-                let q = args.get(idx + 1).ok_or("--q-max requires <N>")?;
-                q_max_override = Some(q.parse::<u64>().map_err(|e| format!("Invalid --q-max '{}': {}", q, e))?);
-                idx += 2;
-            }
-            other => {
-                return Err(format!("Unrecognized argument '{}'. Run 'spectralc --help' for usage.", other));
-            }
+            "-h" | "--help" => { print_help(); return Ok(()); }
+            "-V" | "--version" => { println!("spectralc 1.1.0"); return Ok(()); }
+            "--ui" => { mode_ui = true; idx += 1; }
+            "--no-browser" => { no_browser = true; idx += 1; }
+            "--self-test" => { mode_self_test = true; idx += 1; }
+            "--emit-svh" => { emit_svh = true; idx += 1; }
+            "--emit-sbom" => { emit_sbom = true; idx += 1; }
+            "--full-repo" => { full_repo = true; idx += 1; }
+            "--emit-cbom" => { emit_cbom = true; idx += 1; }
+            "--emit-oscal" => { emit_oscal = true; idx += 1; }
+            "--emit-ipxact" => { emit_ipxact = true; idx += 1; }
+            "--emit-compliance-all" => { emit_comp_all = true; idx += 1; }
+            "--mode-e" => { idx += 1; }
+            "--explain-capsule" => { explain_path = Some(PathBuf::from(args.get(idx+1).ok_or("--explain-capsule <path>")?)); idx += 2; }
+            "--safety-case-json" => { safety_json_path = Some(PathBuf::from(args.get(idx+1).ok_or("--safety-case-json <path>")?)); idx += 2; }
+            "--verify-sbom" => { verify_sbom_path = Some(PathBuf::from(args.get(idx+1).ok_or("--verify-sbom <path>")?)); idx += 2; }
+            "--mint-license" => { mint_org = Some(args.get(idx+1).ok_or("--mint-license <ORG>")?.clone()); idx += 2; }
+            "--pqc-suite" => { pqc_suite = compliance_2026::normalize_pqc_suite(args.get(idx+1).ok_or("--pqc-suite <suite>")?)?.to_string(); idx += 2; }
+            "--repo-root" => { repo_root = PathBuf::from(args.get(idx+1).ok_or("--repo-root <dir>")?); idx += 2; }
+            "--out-dir" => { out_dir_opt = Some(PathBuf::from(args.get(idx+1).ok_or("--out-dir <dir>")?)); idx += 2; }
+            "--sbundle-in" => { sbundle_in_opt = Some(PathBuf::from(args.get(idx+1).ok_or("--sbundle-in <path>")?)); idx += 2; }
+            "--inspect" => { inspect_path = Some(PathBuf::from(args.get(idx+1).ok_or("--inspect <file>")?)); idx += 2; }
+            "--diff" => { let p1 = args.get(idx+1).ok_or("--diff <old> <new>")?; let p2 = args.get(idx+2).ok_or("--diff <old> <new>")?; diff_paths = Some((PathBuf::from(p1), PathBuf::from(p2))); idx += 3; }
+            "--profile" => { profile_slug = Some(args.get(idx+1).ok_or("--profile <slug>")?.clone()); idx += 2; }
+            "--output" | "-o" => { output_path = Some(PathBuf::from(args.get(idx+1).ok_or("--output <path>")?)); idx += 2; }
+            "--roots" => { custom_roots = Some(parse_roots_csv(args.get(idx+1).ok_or("--roots <csv>")?)?); idx += 2; }
+            "--deflate-root" => { deflate_root = Some(parse_u8_hex_or_dec(args.get(idx+1).ok_or("--deflate-root <byte>")?)?); idx += 2; }
+            "--dag" => { custom_dag = Some(args.get(idx+1).ok_or("--dag <expr>")?.clone()); idx += 2; }
+            "--racks" => { racks = args.get(idx+1).ok_or("--racks <N>")?.parse::<u64>().map_err(|e| e.to_string())?; idx += 2; }
+            "--license-key" => { license_key = Some(args.get(idx+1).ok_or("--license-key <tok>")?.clone()); idx += 2; }
+            "--q-max" => { q_max_override = Some(args.get(idx+1).ok_or("--q-max <N>")?.parse::<u64>().map_err(|e| e.to_string())?); idx += 2; }
+            other => { return Err(format!("Unrecognized argument {}", other)); }
         }
     }
-
-    if mode_self_test {
+    if let Some(org) = mint_org { println!("{}", compliance_2026::mint_enterprise_license_token(&org)?); return Ok(()); }
+    if let Some(ep) = explain_path { return compliance_2026::explain_capsule(&ep, safety_json_path.as_deref()); }
+    if let Some(vp) = verify_sbom_path { let raw = fs::read_to_string(&vp).map_err(|e| e.to_string())?; compliance_2026::verify_signed_sbom_json(&raw)?; println!("[SBOM LMOTS VERIFIED] {:?}", vp); return Ok(()); }
+    if mode_self_test { run_self_test()?; println!("[PASS] spectralc v1.1.0 KATs & algebraic self-tests passed."); return Ok(()); }
+    let out_dir = out_dir_opt.unwrap_or_else(|| repo_root.join("reports_public"));
+    if emit_comp_all || emit_ipxact || emit_cbom || emit_oscal || emit_sbom {
         run_self_test()?;
-        println!("[PASS] spectralc v1.0.0 internal algebraic, ratchet, DAG, & FIPS 180-4 SHA-256 self-tests passed.");
-        return Ok(());
+        if emit_comp_all || emit_ipxact { for p in compliance_2026::emit_ipxact_2022(&repo_root)? { println!("[IP-XACT 2022] {}", p.display()); } }
+        if emit_comp_all || emit_cbom { let p = compliance_2026::emit_cbom_1_7(&repo_root, &out_dir, &pqc_suite)?; println!("[CBOM 1.7    ] {}", p.display()); }
+        if emit_comp_all || emit_oscal { let p = compliance_2026::emit_oscal_1_1_3(&repo_root, &out_dir, sbundle_in_opt.as_deref())?; println!("[OSCAL 1.1.3 ] {}", p.display()); }
+        if emit_comp_all || emit_sbom { let p = compliance_2026::emit_cisa2026_sbom(&repo_root, &out_dir, full_repo, &pqc_suite)?; println!("[SBOM 1.7    ] {}", p.display()); }
+        if profile_slug.is_none() { return Ok(()); }
     }
-    if mode_ui {
-        return run_ui_sweep(!no_browser);
-    }
-    if let Some(p) = inspect_path {
-        return run_inspect(&p);
-    }
-    if let Some((old_p, new_p)) = diff_paths {
-        return run_diff(&old_p, &new_p);
-    }
-
+    if mode_ui { return run_ui_sweep(!no_browser); }
+    if let Some(p) = inspect_path { return run_inspect(&p); }
+    if let Some((p1, p2)) = diff_paths { return run_diff(&p1, &p2); }
     if let Some(slug) = profile_slug {
         run_self_test()?;
-        let opts = CompileOptions {
-            profile_slug: slug.clone(),
-            custom_roots,
-            deflate_root,
-            custom_dag,
-            racks,
-            license_key,
-            q_max_override,
-        };
-        let cap = compile_capsule(&opts)?;
-        let out_file = output_path.unwrap_or_else(|| PathBuf::from(format!("{}.sbundle", slug)));
-        let written = emit_six_file_suite(&cap, &out_file)?;
-        println!(
-            "[OK] Compiled profile '{}' ({}) -> {} (SHA-256: {}..)",
-            cap.profile.slug,
-            cap.license_mode,
-            out_file.display(),
-            &cap.sha256_hex[..16]
-        );
-        for f in &written {
-            println!("     + {}", f.display());
-        }
+        let opts = CompileOptions { profile_slug: slug.clone(), custom_roots, deflate_root, custom_dag, racks, license_key, q_max_override, pqc_suite };
+        let cap = compile_capsule(&opts)?; let out_file = output_path.unwrap_or_else(|| PathBuf::from(format!("{}.sbundle", slug)));
+        let written = emit_capsule_suite(&cap, &out_file, emit_svh)?; println!("[OK] Compiled {} -> {} ({} files)", cap.profile.slug, out_file.display(), written.len());
         return Ok(());
     }
-
-    print_help();
-    Ok(())
+    print_help(); Ok(())
 }
-
 fn main() {
     let raw_args: Vec<String> = std::env::args().collect();
     if raw_args.iter().any(|a| a == "--mode-e") {
         let out_opt = raw_args.windows(2).find(|w| w[0] == "--output").map(|w| std::path::PathBuf::from(&w[1]));
-        if let Err(e) = mode_e::run_mode_e_cli_report(out_opt.as_deref()) {
-            eprintln!("[MODE-E FAIL-CLOSED] {}", e);
-            std::process::exit(1);
-        }
-        if !raw_args.iter().any(|a| a == "--profile") {
-            return;
-        }
+        if let Err(e) = mode_e::run_mode_e_cli_report(out_opt.as_deref()) { eprintln!("[MODE-E FAIL-CLOSED] {}", e); std::process::exit(1); }
+        if !raw_args.iter().any(|a| a == "--profile") { return; }
     }
-    if let Err(err) = run_cli() {
-        eprintln!("[SPECTRALC ERROR] {}", err);
-        process::exit(1);
-    }
+    if let Err(err) = run_cli() { eprintln!("[SPECTRALC ERROR] {}", err); process::exit(1); }
 }

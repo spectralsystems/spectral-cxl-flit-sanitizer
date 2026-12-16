@@ -1,38 +1,33 @@
 name: Host BAR0 MMIO & AWS F2 (xcvu47p) Hardware Loopback Attestation
-
 on:
   workflow_dispatch:
     inputs:
       action_mode:
-        description: "Execution Target (hosted_gate_level_only is default & zero-setup)"
+        description: "Execution Target (hosted_gate_level_only is default)"
         required: false
         default: "hosted_gate_level_only"
         type: choice
-        options:
-          - hosted_gate_level_only
-          - on_demand_f2_launch
-
+        options: [hosted_gate_level_only, on_demand_f2_launch]
 permissions:
   id-token: write
   contents: read
-
 jobs:
   run_loopback_attestation:
-    name: Execute BAR0 MMIO & LUT6_2 Gate-Level Loopback Verification
+    name: Execute MISRA C11 BAR0 MMIO & LUT6_2 Gate-Level Loopback Verification
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout Verification Ledger
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Set Up Python Toolchain
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: "3.11"
-      - name: Verify Vivado Silicon Reports, 16-CSR C Driver & 100,000-Slot BAR0 Loopback
+          python-version: "3.12"
+      - name: Verify Vivado Silicon Reports, 4 MISRA C11 Targets & 100,000-Slot BAR0 Loopback
         run: |
-          python3 tests/test_silicon_signoff.py
+          set -euo pipefail
+          python3 VERIFY_ALL_ONE_CLICK.py
           python3 tests/test_flit_fuzzer.py
           python3 tests/test_trl6_subsystem_integration.py
           python3 tests/test_stage0_pcie_bar0_mmio_loopback.py
-          gcc -Wall -Wextra -Werror -pedantic -DNDEBUG -O2 tests/test_bar0_driver.c -o test_driver && ./test_driver
           python3 sim/cluster_tco_calculator.py --racks 10000 --tb-per-rack 16 --alpha-pool 0.50

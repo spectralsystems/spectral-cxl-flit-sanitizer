@@ -1,9 +1,9 @@
 {
-  "schema": "[https://spectralsystems.org/schemas/sbundle-v1.0.0.json](https://spectralsystems.org/schemas/sbundle-v1.0.0.json)",
-  "compiler": "spectralc v1.0.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
+  "schema": "https://spectralsystems.org/schemas/sbundle-v1.1.0.json",
+  "compiler": "spectralc v1.1.0 (zero-dependency Rust std, #![forbid(unsafe_code)])",
   "vendor": {
     "entity": "Spectral Systems LLC",
-    "location": "Virginia Beach, VA",
+    "location": "United States",
     "cage": "268E1",
     "sam_uei": "VTP2JPCJU3D9",
     "virginia_eva": "VA10140357",
@@ -14,12 +14,12 @@
   "cots_sku": "SKU-2 ($24,950 Federal/NNSA Micro-Purchase) / Defense Program Site License",
   "buyer_roi_headline": "Mode-D De Morgan Dual-Sieve (64'hABABABAB_FEFEFEFE, thm37) with 0 BRAM and >99.98% SRAM SEU cross-section reduction for NCDSMO RAIN & DO-254 Level-A.",
   "scope_and_price_paid": "Mode-D dual-rail complementary logic doubles combinational LUT footprint (~2x slice LUTs, still 0 BRAM/0 DSP) and triggers immediate CXL Poison fail-closed lockout on any single-rail SEU mismatch.",
-  "studio_permalink": "[https://spectralsystems.org/compiler.html#profile=](https://spectralsystems.org/compiler.html#profile=)nnsa-rain-do254&racks=1",
+  "studio_permalink": "https://spectralsystems.org/compiler.html#profile=nnsa-rain-do254&racks=1",
   "license_mode": "EVAL_1NODE_10K_BURSTS",
   "license_id": "UNLICENSED-EVAL-1NODE",
   "clean_room_warrant": "Clean-Room 35 U.S.C. 284 Non-Contamination Warrant: compiled solely from public interface specifications and Spectral Systems original finite-field algebra; compiler outputs (.sbundle/.h/.svh/.lean/.json) carry 100% GCC/LLVM-style user ownership pass-through.",
   "bar0_sha256_fips180_4": "3d68d53b6909cc52dbe808fb3f2519b9a7355efc00bf60c8444e31d974bf5576",
-  "mldsa87_envelope_commitment": "bde0595436f74f16edd66e25b84d11bfd233f57125e900d69ec23524309a5393",
+  "pqc_detached_envelope_commitment_sha384": "fe2fa74ba9b64095e3f1f79ddb10226ca9a54323cd1972d617427de9c0d8ab7c28b0afb5cc3e310acaac21e7bcb95a35",
   "submode": "11 Dual-Bank Vieta V.2 Shadow Bezout (thm20, thm35)",
   "mantissa_clamp": "00 Zero-Fill (0x0000)",
   "active_vieta_degree_d_rev": 8,
@@ -51,6 +51,6 @@
     {"offset": "0x60", "name": "CSR_FINE_COHORT_BK", "value": "0x768E70B3E51D5F57", "summary": "Dual-banked fine cohort mask AG(2,8) Steiner (thm17) or GF(2^8)[Z] Vieta sigma_8..sigma_1 (thm20)"},
     {"offset": "0x68", "name": "CSR_TIME_WHEEL_64", "value": "0xFFFFFFFFFFFFFF00", "summary": "Autonomous 64-bucket O(1) TTL lease timing wheel p_{t,fine}[63:0] (132,600 4-KB cohorts)"},
     {"offset": "0x70", "name": "CSR_SPID_LIVE_MAP", "value": "0xFFFFFFFFFFFFFFEB", "summary": "Cold-POR 64-tenant live SPID authorization bitmap (0xFFFFFFFFFFFFFFEB revoking SPIDs 2 & 4)"},
-    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x000C0000000000A5", "summary": " fine submode (0..3); 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
+    {"offset": "0x78", "name": "CSR_PORT_CFG_DMA", "value": "0x000C0000000000A5", "summary": "[51:50] fine submode (0..3); [47:46] 4-tier mantissa clamp c_i; [7:0] write-once port_spid_prefix"}
   ]
 }

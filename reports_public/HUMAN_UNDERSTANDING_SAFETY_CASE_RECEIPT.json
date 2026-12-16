@@ -1,0 +1,39 @@
+{
+  "schema": "https://spectralsystems.org/schemas/workload-safety-case-v1.1.0.json",
+  "generated_utc": "2026-12-16T19:35:54Z",
+  "capsule_path": "C:/Spectral_Systems/02_GitHub_Repo_Staging/compiler_spectralc/sample_policies/genesis-modcon.sbundle",
+  "bar0_payload_sha256": "3135455178106caaec586559e592c64d0879ab5308b1157477e12899be334339",
+  "pqc_detached_envelope_commitment_sha384": "c6985d8de6f4fafd86a6cca3f9bfa35367152577cfa416f4fe8f574973f64eb698024817e45018b1bfde22053751a64e",
+  "compiler_provenance": {
+    "binary": "spectralc v1.1.0",
+    "third_party_crates": 0,
+    "exe_sha256": "866132a9fe6ad341acae26bfe2bf7910da149265e987e1cbeaa138ec29dcbc53",
+    "exe_sha384": "f07050a1b65fab6fbcfd653b4dcbce3ecba1669e1839e5dbf616de36237ccdaf026f98198efc1f393337d35289e9d049"
+  },
+  "governing_laws_enforced": {
+    "laws_i_iii": "Sub-flit projection lattice, por_cold_rst_n AND2 ratchet, CSR 0x28==0x30 credit conservation (thm00-thm19)",
+    "law_iv": "GF(2^8)/(0x11B) Vieta & AG(2,8) annihilator + 0-LUT BF16 clamp (thm20-thm73)",
+    "law_v": "Mode-E 2-of-2 split-sovereign 548.0 ns light-cone pinch-off & 50% BTI scrub (thm74-thm85)",
+    "law_vi": "Cohomological & CSS syndrome exactness without remainder (thm86-thm97; 123 total theorems, 0 sorry, 0 axioms)"
+  },
+  "sandbox_escape_impossibility_anchor": {
+    "reset_isolation": "por_cold_rst_n physical cold power-on reset only (survives warm PCIe FLR & Ring-0 compromise)",
+    "wire_cut_through": "0.124 ns LUT6_2 INIT=64'h2A2A2A2A_80808080 (0 BRAM, 320/320 LRAT UNSAT)"
+  },
+  "falsification_tripwires": {
+    "submode": "01 Vieta V.1 Single-Bank GF(2^8)[Z] (thm20)",
+    "mantissa_clamp": "10 BF12 12-bit (0xFFF8, 25.00% toggle shave)",
+    "active_vieta_d_rev": 6,
+    "vieta_d_rev_ceiling": 8,
+    "vieta_saturation_bit12": false,
+    "factored_vieta_roots": ["0x11", "0x22", "0x3A", "0x4F", "0x5C", "0x67"],
+    "factored_ag28_points": [],
+    "csr_0x38_bbp_q_max_unshifted": 10000,
+    "bbp_wall_ceiling_q_star": 21845,
+    "csr_0x70_spid_live_map": "0xFFFFFFFFFFFFFFEB",
+    "revoked_spids": [2, 4],
+    "csr_0x40_self_nak_cnt": 0,
+    "csr_0x28_eq_0x30_credits": true
+  },
+  "verdict": "HUMAN_LEGIBLE_SAFETY_CASE_VERIFIED"
+}

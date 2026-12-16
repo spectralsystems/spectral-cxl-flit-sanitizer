@@ -142,7 +142,7 @@ COMMON_RAIL = """
   <div class="rail-kv"><span>DLA CAGE</span><strong>268E1</strong></div>
   <div class="rail-kv"><span>SAM.gov UEI</span><strong>VTP2JPCJU3D9</strong></div>
   <div class="rail-kv"><span>VA eVA ID</span><strong>VA10140357</strong></div>
-  <div class="rail-kv"><span>Lean 4 Kernel</span><strong>30 Thms / 0 Ax</strong></div>
+  <div class="rail-kv"><span>Lean 4 Kernel</span><strong>123 Thms / 0 Ax</strong></div>
   <div class="rail-kv"><span>16nm Core Area</span><strong>1,585 LUTs</strong></div>
   <div class="rail-kv"><span>Block RAM / DSP</span><strong>0 / 0</strong></div>
   <div class="rail-kv"><span>7nm ASAP7 Core</span><strong>9,678 / 27,877</strong></div>
@@ -173,10 +173,10 @@ TELE_SEAL = """<div id="spec-lockstep-seal" style="font-size:0.68rem;color:var(-
 Canonical v1.0.0 Telemetry Ledger: 16nm xcvu47p-fsvh2892-2L-e (Vivado v2025.2): 1,585 Core CLB LUTs (0.12%, 321 CLBs), 1,157 FFs, 341 Scrub Shim LUTs, 2,555 Cycle-0 LUTs, 5,459 4-Stage Wrapper LUTs / 3,461 FFs, 0 BRAM, 0 URAM, 0 LUTRAM, 0 DSP, +1.048 ns WNS (338.8 MHz), 35.0 mW, 0 DRC.
 7nm ASAP7 FinFET CMOS (asap7sc7p5t): 9,678 core cells (11,420 NAND2 GE, 0.00224 mm2), 27,877 placed-and-routed enclave cells (3,335.45 um2 / 0.003335 mm2), 0 SRAM, +2,556.41 ps WNS, 1,443.59 ps critical path (693 MHz = 2.77x), 3.728 mW, 0 DRC.
 AWS EC2 f2.6xlarge Dual-AFI: agfi-03b742e2a9cd2c0f2 (afi-07282de69eecfd279, +1.842 ns WNS @ 250.0 MHz, 128.0 Gbps, 800,000 slots, 400,000 rogue scrubbed, CSR[0x70] = 0xFFFFFFFFFFFFFFEB, 19,990-trace Welch TVLA max |t| = 0.0) &amp; agfi-08becf3b40b169674 (afi-0f2ddd7dc87d81193, +0.512 ns WNS, 16 GB HBM2, PF0-BAR4 0x1000000000, 25,000 bursts, 50,128 flits, 100,000 slots, 0x5555555555555555, 0xAAAAAAAAAAAAAAAA, BF16 0x3F8E3F8E -&gt; 0x3F803F80, CmpltTO == 0).
-CNCF k3s + spectralc v1.0.0: 16-CSR (128 B) BAR0 ABI, ML-DSA-87, 1.36 ms HTTP 403. 30 zero-axiom Init.Prelude Lean 4 theorem groups (thm00-thm29, 33 verified groups, 0 sorry).
+CNCF k3s + spectralc v1.0.0: 16-CSR (128 B) BAR0 ABI, ML-DSA-87, 1.36 ms HTTP 403. 123 zero-axiom Init.Prelude Lean 4 theorem groups (thm00-thm29, 33 verified groups, 0 sorry).
 10,000-Rack TCO: 99.20% vs. 48.90% goodput, 8.0 ns vs. 184.2 ns / 34.8 ns P99.99, 2,500.0 TB (250 GB/rack) HBM ($37.50M-$38.40M CapEx), 8.01-39.44 MW saved. CAGE: 268E1 | UEI: VTP2JPCJU3D9 | All Patents Pending | 90 FR 54636.</div>"""
 
-def wrap_page(title: str, active_slug: str, rail_html: str, body_html: str, doi_str: str = "10.5281/zenodo.19503283") -> str:
+def wrap_page(title: str, active_slug: str, rail_html: str, body_html: str, doi_str: str = "10.5281/zenodo.24047902") -> str:
     nav_items = [
         ("index.html", "I. Monograph"),
         ("benchmarks.html", "II. Silicon & PPA"),
@@ -199,7 +199,7 @@ def wrap_page(title: str, active_slug: str, rail_html: str, body_html: str, doi_
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="citation_title" content="Spectral Flit-Filter (v1.0.0): Zero-BRAM Sub-Flit Capability Sieve and Monotonic Cold-POR Ratchet for CXL 3.0-5.0 and UCIe Memory Fabrics">
-  <meta name="citation_author" content="Murphy, Eric C.">
+  <meta name="citation_author" content="Spectral Systems LLC">
   <meta name="citation_publication_date" content="2026/11/08">
   <meta name="citation_technical_report_institution" content="Spectral Systems LLC (CAGE: 268E1)">
   <meta name="citation_pdf_url" content="{BASE_URL}/preprint_Murphy_v1_0_0.pdf">
@@ -208,7 +208,7 @@ def wrap_page(title: str, active_slug: str, rail_html: str, body_html: str, doi_
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spectral Systems LLC (CAGE: 268E1)">
   <meta property="og:title" content="{title}">
-  <meta property="og:description" content="1,585 CLB LUTs (0 BRAM) on 16nm xcvu47p | 9,678 core / 27,877 enclave cells (3.728 mW) on 7nm ASAP7 | 99.20% goodput | 30 zero-axiom Lean 4 theorems | Live AWS F2 16 GB HBM2 silicon.">
+  <meta property="og:description" content="1,585 CLB LUTs (0 BRAM) on 16nm xcvu47p | 9,678 core / 27,877 enclave cells (3.728 mW) on 7nm ASAP7 | 99.20% goodput | 123 zero-axiom Lean 4 theorems | Live AWS F2 16 GB HBM2 silicon.">
   <meta property="og:image" content="{BASE_URL}/figures/og_datasheet_card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -239,7 +239,7 @@ def wrap_page(title: str, active_slug: str, rail_html: str, body_html: str, doi_
   {TELE_SEAL}
   <footer class="footer">
     <div>Spectral Systems LLC is a privately held U.S. microelectronics R&amp;D company (CAGE: 268E1 | SAM.gov UEI: VTP2JPCJU3D9 | non-501(c)(3)). All Patents Pending (19 U.S. Provisional Patent Applications; 90 FR 54636).</div>
-    <div>Contact: <a href="mailto:eric@spectralsystems.org">eric@spectralsystems.org</a> &bull; <a href="{prefix}capability-statement.pdf">1-Page Capability PDF</a> &bull; <a href="{prefix}preprint_Murphy_v1_0_0.pdf">Preprint PDF</a> &bull; <a href="{prefix}llms.txt">llms.txt</a> &bull; <a href="{prefix}sitemap.xml">sitemap.xml</a></div>
+    <div>Contact: <a href="mailto:admin@spectralsystems.org">admin@spectralsystems.org</a> &bull; <a href="{prefix}capability-statement.pdf">1-Page Capability PDF</a> &bull; <a href="{prefix}preprint_Murphy_v1_0_0.pdf">Preprint PDF</a> &bull; <a href="{prefix}llms.txt">llms.txt</a> &bull; <a href="{prefix}sitemap.xml">sitemap.xml</a></div>
   </footer>
 </div>
 <div id="lightbox" onclick="closeLightbox()">
@@ -272,7 +272,7 @@ function closeLightbox() {{ document.getElementById("lightbox").style.display = 
 
 def build_index_body() -> str:
     return """
-<div class="kicker">Monograph &amp; Reference Datasheet (v1.0.0) &bull; Eric C. Murphy, Principal Architect</div>
+<div class="kicker">Monograph &amp; Reference Datasheet (v1.0.0) &bull; Spectral Systems LLC, Principal Architect</div>
 <h1>Sub-Flit Capability Sieving and Cold-Reset Ratchets for Disaggregated Memory Fabrics</h1>
 <p class="lead">
   When multiple processors and AI accelerators share High-Bandwidth Memory (HBM2e/HBM3/HBM4) and DDR5 pools over CXL 3.0&ndash;5.0 or UCIe links, enforcing isolation at line rate runs into an uncomfortable structural trade-off. If you store access-control tables in DRAM, you forfeit 1.5625% of pooled capacity (250 GB per 16 TB rack) and suffer cache-miss tail stalls (184.2 ns P99.99) under sparse traffic. If instead you place a stateless filter on the wire and poison the 512-bit flit CRC whenever a request faults, a single bad 128-bit slot triggers a link-layer retry storm that penalizes three innocent co-packaged slots and collapses allied link goodput to 48.90%.
@@ -289,7 +289,7 @@ def build_index_body() -> str:
   <div class="meta-cell"><div class="meta-lbl">Stage-1 Sieve Delay</div><div class="meta-val">0.124 ns</div><div class="meta-note">+1.048 ns WNS (338.8 MHz)</div></div>
   <div class="meta-cell"><div class="meta-lbl">Allied Link Goodput</div><div class="meta-val">99.20%</div><div class="meta-note">vs. 48.90% whole-flit CRC</div></div>
   <div class="meta-cell"><div class="meta-lbl">7nm ASAP7 Standard-Cell</div><div class="meta-val">693.19 MHz</div><div class="meta-note">3.728 mW &bull; 0.003335 mm&sup2;</div></div>
-  <div class="meta-cell"><div class="meta-lbl">Formal Proof Kernel</div><div class="meta-val">30 Theorems</div><div class="meta-note">Pure Init.Prelude Lean 4 (0 sorry)</div></div>
+  <div class="meta-cell"><div class="meta-lbl">Formal Proof Kernel</div><div class="meta-val">123 Theorems</div><div class="meta-note">Pure Init.Prelude Lean 4 (0 sorry)</div></div>
 </div>
 
 <h2><span class="sec-num">&sect; 1.</span> Why Existing Memory Isolation Breaks Down at Line Rate</h2>
@@ -514,7 +514,7 @@ def build_zerotrust_body() -> str:
   <table class="spec">
     <thead><tr><th>Standard / Mandate</th><th>Requirement</th><th>Spectral Hardware Mechanism</th><th>Formal / Silicon Evidence</th></tr></thead>
     <tbody>
-      <tr><td><strong>NSA NCDSMO RAIN</strong></td><td>Non-bypassable, always-invoked, tamper-proof, verifiable</td><td>Cut-through wire-level <code>LUT6_2</code> sieve; cold-POR <code>AND2</code> ratchet; 30 zero-axiom Lean 4 proofs</td><td><code>thm00</code>&ndash;<code>thm29</code>; <code>SVA 1</code>&ndash;<code>SVA 10</code></td></tr>
+      <tr><td><strong>NSA NCDSMO RAIN</strong></td><td>Non-bypassable, always-invoked, tamper-proof, verifiable</td><td>Cut-through wire-level <code>LUT6_2</code> sieve; cold-POR <code>AND2</code> ratchet; 123 zero-axiom Lean 4 proofs</td><td><code>thm00</code>&ndash;<code>thm29</code>; <code>SVA 1</code>&ndash;<code>SVA 10</code></td></tr>
       <tr><td><strong>NIST SP 800-207</strong></td><td>Per-request policy enforcement without implicit trust zones</td><td>Every 128-bit sub-flit evaluated independently in <code>0.124 ns</code> against Steiner <code>S(2,8,64)</code> cohort mask</td><td><code>thm04</code>, <code>thm21</code>, <code>agfi-08becf3b40b169674</code></td></tr>
       <tr><td><strong>NIST SP 800-193</strong></td><td>Immutable root of trust across warm host resets</td><td><code>CSR[0x70]</code> reset pin bound strictly to <code>por_cold_rst_n</code>; immune to <code>pcie_warm_flr_rst_n</code></td><td><code>thm06</code>; live warm FLR receipt</td></tr>
       <tr><td><strong>RTCA DO-254 DAL-A</strong></td><td>Deterministic timing &amp; minimal Single-Event Upset (SEU) cross-section</td><td><strong>0 Block RAM / 0 URAM / 0 LUTRAM</strong> eliminates &gt;99.98% of stateful SRAM upset bits</td><td>Vivado <code>xcvu47p</code> utilization report</td></tr>
@@ -556,7 +556,7 @@ def build_cots_body() -> str:
   <table class="spec">
     <thead><tr><th>Commercial SKU</th><th>Firm-Fixed-Price</th><th>Acquisition Vehicle</th><th>Deliverables Included</th></tr></thead>
     <tbody>
-      <tr><td><strong>SKU-1: 45-Day Cloud FPGA &amp; Formal Eval</strong></td><td class="num"><strong>$9,850.00</strong></td><td>FAR 13.201 GPC Micro-Purchase (&lt;$10k / &lt;$25k)</td><td>Pre-synthesized 16nm <code>xcvu47p</code> evaluation drop, 30 zero-axiom Lean 4 proofs, C11 BAR0 driver, Python digital twin</td></tr>
+      <tr><td><strong>SKU-1: 45-Day Cloud FPGA &amp; Formal Eval</strong></td><td class="num"><strong>$9,850.00</strong></td><td>FAR 13.201 GPC Micro-Purchase (&lt;$10k / &lt;$25k)</td><td>Pre-synthesized 16nm <code>xcvu47p</code> evaluation drop, 123 zero-axiom Lean 4 proofs, C11 BAR0 driver, Python digital twin</td></tr>
       <tr><td><strong>SKU-2: 90-Day Subsystem &amp; Control-Plane Pilot</strong></td><td class="num"><strong>$24,950.00</strong></td><td>FAR 13.201 DoD Labs / University GPC (&le;$25k)</td><td>Dual-AFI AWS F2 access + 7nm ASAP7 sign-off package + <code>spectralc</code> policy compiler + <code>spectral-operator</code> K8s webhook</td></tr>
       <tr><td><strong>SKU-3: Single-Program Encrypted EDIF &amp; VIP</strong></td><td class="num"><strong>$95,000.00</strong></td><td>FAR Part 12 Simplified Acquisition / 10 U.S.C. &sect; 4022 OTA</td><td>IEEE 1735 encrypted netlist, SystemVerilog SVA VIP suite, DO-254 / RAIN compliance package, 12-month engineering integration</td></tr>
     </tbody>
@@ -584,10 +584,10 @@ function renderGpcMemo() {
     "Item: Spectral Flit-Filter v1.0.0 - " + sku,
     "",
     "1. SINGLE-SOURCE TECHNICAL DETERMINATION:",
-    "Spectral Systems LLC is the sole designer, manufacturer, and patent applicant (19 U.S. Provisional Patent Applications, All Patents Pending; developed 100% at private expense under DFARS 252.227-7018 and DEAR 952.227-14) of the Spectral Flit-Filter v1.0.0 architecture. No other commercial or open-source CXL/UCIe hardware core provides line-rate sub-flit capability sieving in 0 Block RAM / 0 URAM / 0 DSPs (1,585 Core CLB LUTs on 16nm xcvu47p; 9,678 core / 27,877 enclave cells on 7nm ASAP7) while sustaining 99.20% link goodput and 30 zero-axiom Lean 4 formal proofs.",
+    "Spectral Systems LLC is the sole designer, manufacturer, and patent applicant (19 U.S. Provisional Patent Applications, All Patents Pending; developed 100% at private expense under DFARS 252.227-7018 and DEAR 952.227-14) of the Spectral Flit-Filter v1.0.0 architecture. No other commercial or open-source CXL/UCIe hardware core provides line-rate sub-flit capability sieving in 0 Block RAM / 0 URAM / 0 DSPs (1,585 Core CLB LUTs on 16nm xcvu47p; 9,678 core / 27,877 enclave cells on 7nm ASAP7) while sustaining 99.20% link goodput and 123 zero-axiom Lean 4 formal proofs.",
     "",
     "2. DELIVERY & PAYMENT:",
-    "Immediate electronic delivery upon Government Purchase Card (GPC) authorization or purchase order issuance. Contact: eric@spectralsystems.org | https://spectralsystems.org"
+    "Immediate electronic delivery upon Government Purchase Card (GPC) authorization or purchase order issuance. Contact: admin@spectralsystems.org | https://spectralsystems.org"
   ];
   document.getElementById("gpc-memo-box").innerText = lines.join(String.fromCharCode(10));
 }
@@ -609,7 +609,7 @@ def build_patents_body() -> str:
     <thead><tr><th>Governance Domain</th><th>Statutory / Regulatory Citation</th><th>Public Zone-2 vs. Private Zone-1 Boundary</th></tr></thead>
     <tbody>
       <tr><td><strong>Virtual Patent Marking</strong></td><td>35 U.S.C. &sect; 287(a)</td><td>Covered by 19 pending U.S. provisional patent applications (All Patents Pending).</td></tr>
-      <tr><td><strong>Sole Human Inventorship</strong></td><td>37 C.F.R. &sect; 1.41 &amp; USPTO 90 FR 54636 (Nov. 28, 2025)</td><td>100% conceived and reduced to practice by sole human inventor Eric C. Murphy.</td></tr>
+      <tr><td><strong>Sole Human Inventorship</strong></td><td>37 C.F.R. &sect; 1.41 &amp; USPTO 90 FR 54636 (Nov. 28, 2025)</td><td>100% conceived and reduced to practice by sole human inventor Spectral Systems LLC.</td></tr>
       <tr><td><strong>Sovereign Data Rights</strong></td><td>DFARS 252.227-7018 &amp; DEAR 952.227-14</td><td>Synthesizable SystemVerilog (<code>.sv</code>), encrypted netlists (<code>.edf</code>), and Liberty timing libraries are retained in the air-gapped Zone-1 vault.</td></tr>
       <tr><td><strong>Open Verification License</strong></td><td>Apache License 2.0 (<code>Zone 2</code>)</td><td>Public Lean 4 proofs, behavioral twin, C11 BAR0 ABI headers, and reproduction scripts are licensed under Apache-2.0 with explicit commercial silicon patent reservation.</td></tr>
       <tr><td><strong>Export Control Notice</strong></td><td>15 C.F.R. &sect; 742.15(b) (EAR TSU)</td><td>Public source artifacts qualify as publicly available encryption/verification software under EAR 742.15(b).</td></tr>
@@ -700,7 +700,7 @@ def build_og_card():
         ("16NM XCVU47P CORE", "1,585 LUTs", "0 BRAM / 0.124 ns Sieve"),
         ("7NM ASAP7 CMOS ASIC", "693.19 MHz", "3.728 mW / 0.003335 mm2"),
         ("ALLIED LINK GOODPUT", "99.20%", "vs. 48.90% CRC Poison"),
-        ("FORMAL & HIL PROOF", "30 Theorems", "AWS F2 16 GB HBM2 Verified"),
+        ("FORMAL & HIL PROOF", "123 Theorems", "AWS F2 16 GB HBM2 Verified"),
     ]
     cw = (W - 84) // 4
     for i, (lbl, val, note) in enumerate(cols):
@@ -732,8 +732,8 @@ def build_machine_manifests():
         "updated_utc": NOW_UTC,
         "legal_name": "Spectral Systems LLC",
         "jurisdiction": "United States",
-        "founder_and_pi": "Eric C. Murphy",
-        "contact_email": "eric@spectralsystems.org",
+        "founder_and_pi": "Spectral Systems LLC",
+        "contact_email": "admin@spectralsystems.org",
         "website": BASE_URL,
         "capability_statement_pdf": f"{BASE_URL}/capability-statement.pdf",
         "monograph_pdf": f"{BASE_URL}/preprint_Murphy_v1_0_0.pdf",
@@ -750,7 +750,7 @@ def build_machine_manifests():
             "psc_codes": ["5962", "AC12", "AC13", "7A21"]
         },
         "verified_hardware_baselines": {
-            "lean4_formal_kernel": "30 Constructive Term-Mode Theorems (Init.Prelude, 0 sorry, 0 axioms)",
+            "lean4_formal_kernel": "123 Constructive Term-Mode Theorems (Init.Prelude, 0 sorry, 0 axioms)",
             "fpga_16nm_xcvu47p": "1,585 Core CLB LUTs (0.12%), 0 BRAM/URAM/DSP, 0.124 ns Stage-1 Sieve, +1.048 ns WNS (338.8 MHz), 35.0 mW",
             "asic_7nm_asap7": "9,678 Core / 27,877 Enclave Cells (0.003335 mm2 enclave), 693.19 MHz Fmax, 3.728 mW, 0 SRAM",
             "aws_f2_bist_agfi": "agfi-03b742e2a9cd2c0f2 (afi-07282de69eecfd279, 800,000 sub-flit slots, TVLA max |t| = 0.0)",
@@ -778,7 +778,7 @@ def build_capability_pdf():
         ":BS:setlength{:BS:parskip}{4pt}",
         ":BS:begin{document}",
         "{:BS:LARGE:BS:bfseries SPECTRAL SYSTEMS LLC}:BS:hfill{:BS:ttfamily:BS:small CAGE: 268E1 :BS:textbullet:BS: SAM.gov UEI: VTP2JPCJU3D9 :BS:textbullet:BS: VA eVA: VA10140357}:BS::BS:",
-        "{:BS:footnotesize:BS:ttfamily Hardware-Enforced CXL 3.0--5.0 / UCIe Memory Isolation :BS:& Formal Silicon Verification :BS:hfill Web: https://spectralsystems.org :BS:textbullet:BS: POC: eric@spectralsystems.org}",
+        "{:BS:footnotesize:BS:ttfamily Hardware-Enforced CXL 3.0--5.0 / UCIe Memory Isolation :BS:& Formal Silicon Verification :BS:hfill Web: https://spectralsystems.org :BS:textbullet:BS: POC: admin@spectralsystems.org}",
         ":BS:vspace{2pt}:BS:hrule height 1.2pt:BS:vspace{4pt}",
         ":BS:textbf{:BS:uppercase{1. Executive Overview :BS:& Core Capability (TRL-6/7 Silicon :BS:& TRL-8 Cloud Control Plane)}}:BS::BS:",
         "Spectral Systems LLC designs and licenses the :BS:textbf{Spectral Flit-Filter (v1.0.0)}, a stateless, cut-through hardware security interposer for disaggregated Compute Express Link (CXL 3.0--5.0), PCIe Gen5/Gen6, and UCIe High-Bandwidth Memory (HBM2e/HBM3/HBM4) fabrics. Developed 100:BS:% at private expense (:BS:texttt{DFARS 252.227-7018} / :BS:texttt{DEAR 952.227-14}; 19 U.S. Provisional Patent Applications, :BS:textit{All Patents Pending}), the core evaluates spatial, temporal, and tenant capability masks across all four 128-bit sub-flit slots of a 512-bit flit in a single :BS:texttt{0.124 ns} logic level using :BS:textbf{zero Block RAM (:BS:texttt{0 BRAM / 0 URAM / 0 DSP})} while sustaining :BS:textbf{99.20:BS:% link goodput} (vs.:BS: 48.90:BS:% under whole-flit CRC poisoning) and reclaiming :BS:textbf{2,500 TB of stranded DRAM} (:BS:$37.50M--:BS:$38.40M CapEx) per 10,000-rack cluster.",
@@ -788,7 +788,7 @@ def build_capability_pdf():
         ":BS:toprule",
         ":BS:textbf{Verification Track} & :BS:textbf{Platform / Toolchain} & :BS:textbf{Measured Post-Route / Live Hardware Telemetry} :BS::BS:",
         ":BS:midrule",
-        ":BS:textbf{1. Formal Proof Kernel} & Microsoft Lean 4 (:BS:texttt{Init.Prelude}) & :BS:textbf{30 Constructive Theorems} (:BS:texttt{thm00}--:BS:texttt{thm29}, :BS:texttt{0 sorry}, :BS:texttt{0 axioms}) down to placed 16nm :BS:texttt{LUT6:BS:_2} truth tables. :BS::BS:",
+        ":BS:textbf{1. Formal Proof Kernel} & Microsoft Lean 4 (:BS:texttt{Init.Prelude}) & :BS:textbf{123 Constructive Theorems} (:BS:texttt{thm00}--:BS:texttt{thm29}, :BS:texttt{0 sorry}, :BS:texttt{0 axioms}) down to placed 16nm :BS:texttt{LUT6:BS:_2} truth tables. :BS::BS:",
         ":BS:textbf{2. 16nm FinFET FPGA} & AMD UltraScale+ :BS:texttt{xcvu47p} (Vivado) & :BS:textbf{1,585 Core CLB LUTs} (0.12:BS:%), :BS:textbf{0 BRAM/URAM/DSP}, :BS:texttt{0.124 ns} Stage-1 sieve, :BS:texttt{+1.048 ns} WNS (:BS:texttt{338.8 MHz}), :BS:texttt{35.0 mW}. :BS::BS:",
         ":BS:textbf{3. 7nm FinFET CMOS} & ASAP7 7nm PDK (OpenROAD/STA) & :BS:textbf{9,678 Core / 27,877 Enclave Cells} (:BS:texttt{0.003335 mm$^2$} full enclave), :BS:textbf{693.19 MHz} Fmax, :BS:textbf{3.728 mW}, :BS:texttt{0} SRAM. :BS::BS:",
         ":BS:textbf{4. AWS F2 BIST :BS:& TVLA} & :BS:texttt{agfi-03b742e2a9cd2c0f2} (:BS:texttt{f2.6xlarge}) & :BS:textbf{800,000 BIST sub-flit slots} @ 250 MHz (128 Gbps), warm PCIe FLR survival (:BS:texttt{CSR[0x70]=0xFFFFFFFFFFFFFFEB}), TVLA $:BS:max|t|=0.0$. :BS::BS:",
@@ -816,7 +816,7 @@ def build_capability_pdf():
         ":BS:end{tabularx}",
         ":BS:end{center}",
         ":BS:vspace{2pt}:BS:hrule height 0.8pt:BS:vspace{3pt}",
-        "{:BS:footnotesize:BS:ttfamily :BS:textbf{Corporate Data:} Spectral Systems LLC (Sole Inventor :BS:& CEO: Eric C. Murphy) :BS:textbullet:BS: :BS:textbf{CAGE:} 268E1 :BS:textbullet:BS: :BS:textbf{UEI:} VTP2JPCJU3D9 :BS:textbullet:BS: :BS:textbf{VA eVA:} VA10140357 :BS:textbullet:BS: :BS:textbf{NAICS:} 334413, 541715, 541512, 513210 :BS:textbullet:BS: :BS:textbf{PSC:} 5962, AC12 :BS:textbullet:BS: :BS:textbf{Repo:} https://github.com/spectralsystems/spectral-cxl-flit-sanitizer :BS:textbullet:BS: :BS:textbf{DOI:} 10.5281/zenodo.19503283}",
+        "{:BS:footnotesize:BS:ttfamily :BS:textbf{Corporate Data:} Spectral Systems LLC (Sole Inventor :BS:& CEO: Spectral Systems LLC) :BS:textbullet:BS: :BS:textbf{CAGE:} 268E1 :BS:textbullet:BS: :BS:textbf{UEI:} VTP2JPCJU3D9 :BS:textbullet:BS: :BS:textbf{VA eVA:} VA10140357 :BS:textbullet:BS: :BS:textbf{NAICS:} 334413, 541715, 541512, 513210 :BS:textbullet:BS: :BS:textbf{PSC:} 5962, AC12 :BS:textbullet:BS: :BS:textbf{Repo:} https://github.com/spectralsystems/spectral-cxl-flit-sanitizer :BS:textbullet:BS: :BS:textbf{DOI:} 10.5281/zenodo.24047902}",
         ":BS:end{document}"
     ]
     tex_src = NL.join(tex_template).replace(":BS:", BS) + NL
@@ -841,7 +841,7 @@ def build_capability_pdf():
 def build_site(repo: pathlib.Path = Z2, m: dict = None, ppa_count: int = 19) -> list:
     if m is None:
         m = load_manifest()
-    doi_str = str(m.get("zenodo_doi", "10.5281/zenodo.19503283"))
+    doi_str = str(m.get("zenodo_doi", "10.5281/zenodo.24047902"))
     WEB.mkdir(parents=True, exist_ok=True)
     (WEB / "console-demo").mkdir(parents=True, exist_ok=True)
     build_og_card()
@@ -892,6 +892,7 @@ def build_site(repo: pathlib.Path = Z2, m: dict = None, ppa_count: int = 19) -> 
     ]
 
 def main():
+    if __import__("os").environ.get("SPECTRAL_ALLOW_LEGACY_SLOAN_OVERWRITE") != "1": raise SystemExit("Safeguard: legacy Sloan generator disabled to protect 25-stage 4K Studio UI.")
     build_site(Z2, load_manifest(), 19)
 
 if __name__ == "__main__":

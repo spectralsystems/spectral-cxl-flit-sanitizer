@@ -125,3 +125,77 @@ theorem thm19_unwinding_noninterference :
 #print axioms thm17_gf8_steiner_ag28_slope_uniqueness
 #print axioms thm18_certifying_bar0_compiler_and_gf64_monomial_noncancel
 #print axioms thm19_unwinding_noninterference
+
+-- Inductive @Nat.rec Modulo-2^k Ripple-Carry Adder/Subtractor Telescoping (Table 8 Row 10 & Theorem 8.5(i))
+def rcCarryStep (a d c : Bool) : Bool := bXor (bAnd a d) (bAnd (bXor a d) c)
+def rcBorrowStep (s d b : Bool) : Bool := bXor (bAnd (bNot s) d) (bAnd (bNot (bXor s d)) b)
+def rcCarry (acc delta : Word64) : Nat -> Bool :=
+  @Nat.rec (fun _ => Bool) false (fun k cPrev => rcCarryStep (acc k) (delta k) cPrev)
+def rcAdd (acc delta : Word64) (k : Nat) : Bool :=
+  bXor (bXor (acc k) (delta k)) (rcCarry acc delta k)
+def rcBorrow (sumW delta : Word64) : Nat -> Bool :=
+  @Nat.rec (fun _ => Bool) false (fun k bPrev => rcBorrowStep (sumW k) (delta k) bPrev)
+def rcSub (sumW delta : Word64) (k : Nat) : Bool :=
+  bXor (bXor (sumW k) (delta k)) (rcBorrow sumW delta k)
+
+theorem lem_rc_borrow_eq_carry_step (a d c : Bool) :
+    rcBorrowStep (bXor (bXor a d) c) d c = rcCarryStep a d c :=
+  Bool.casesOn a (Bool.casesOn d (Bool.casesOn c rfl rfl) (Bool.casesOn c rfl rfl))
+                 (Bool.casesOn d (Bool.casesOn c rfl rfl) (Bool.casesOn c rfl rfl))
+
+theorem lem_rc_sub_bit_cancel (a d c : Bool) :
+    bXor (bXor (bXor (bXor a d) c) d) c = a :=
+  Bool.casesOn a (Bool.casesOn d (Bool.casesOn c rfl rfl) (Bool.casesOn c rfl rfl))
+                 (Bool.casesOn d (Bool.casesOn c rfl rfl) (Bool.casesOn c rfl rfl))
+
+theorem lem_rc_borrow_tracks_carry (acc delta : Word64) (k : Nat) :
+    rcBorrow (rcAdd acc delta) delta k = rcCarry acc delta k :=
+  @Nat.rec (fun m => rcBorrow (rcAdd acc delta) delta m = rcCarry acc delta m) rfl
+    (fun m ih => Eq.trans (congrArg (rcBorrowStep (rcAdd acc delta m) (delta m)) ih)
+                          (lem_rc_borrow_eq_carry_step (acc m) (delta m) (rcCarry acc delta m))) k
+
+theorem thm15_multibit_ripple_carry_telescoping :
+    forall (acc delta : Word64) (k : Nat), rcSub (rcAdd acc delta) delta k = acc k :=
+  fun acc delta k =>
+    Eq.trans (congrArg (bXor (bXor (rcAdd acc delta k) (delta k))) (lem_rc_borrow_tracks_carry acc delta k))
+             (lem_rc_sub_bit_cancel (acc k) (delta k) (rcCarry acc delta k))
+
+#print axioms thm15_multibit_ripple_carry_telescoping
+
+-- Patch P-1c: Full Table-9 F8 Inverse & Monomial Non-Cancellation Helpers for thm17 & thm18
+def f8Zero : F8 := F8.mk false false false
+def f8One  : F8 := F8.mk false false true
+def f8Inv  (x : F8) : F8 := let x2 := f8Mul x x; f8Mul x2 (f8Mul x2 x2)
+
+theorem lem_f8_inv_or_zero (d : F8) : Or (d = f8Zero) (f8Mul d (f8Inv d) = f8One) :=
+  F8.casesOn d (fun d2 d1 d0 =>
+    Bool.casesOn d2
+      (Bool.casesOn d1 (Bool.casesOn d0 (Or.inl rfl) (Or.inr rfl)) (Bool.casesOn d0 (Or.inr rfl) (Or.inr rfl)))
+      (Bool.casesOn d1 (Bool.casesOn d0 (Or.inr rfl) (Or.inr rfl)) (Bool.casesOn d0 (Or.inr rfl) (Or.inr rfl))))
+
+theorem lem_f8_monomial_noncancel (dp tau : F8) : Or (dp = f8Zero) (f8Mul (f8Inv dp) (f8Mul dp tau) = tau) :=
+  let step (t d : F8)
+      (h0 : f8Mul (f8Inv d) (f8Mul d (F8.mk false false false)) = F8.mk false false false)
+      (h1 : f8Mul (f8Inv d) (f8Mul d (F8.mk false false true))  = F8.mk false false true)
+      (h2 : f8Mul (f8Inv d) (f8Mul d (F8.mk false true  false)) = F8.mk false true  false)
+      (h3 : f8Mul (f8Inv d) (f8Mul d (F8.mk false true  true))  = F8.mk false true  true)
+      (h4 : f8Mul (f8Inv d) (f8Mul d (F8.mk true  false false)) = F8.mk true  false false)
+      (h5 : f8Mul (f8Inv d) (f8Mul d (F8.mk true  false true))  = F8.mk true  false true)
+      (h6 : f8Mul (f8Inv d) (f8Mul d (F8.mk true  true  false)) = F8.mk true  true  false)
+      (h7 : f8Mul (f8Inv d) (f8Mul d (F8.mk true  true  true))  = F8.mk true  true  true) :
+      Or (d = f8Zero) (f8Mul (f8Inv d) (f8Mul d t) = t) :=
+    Or.inr (F8.casesOn t (fun t2 t1 t0 =>
+      Bool.casesOn t2 (Bool.casesOn t1 (Bool.casesOn t0 h0 h1) (Bool.casesOn t0 h2 h3))
+                      (Bool.casesOn t1 (Bool.casesOn t0 h4 h5) (Bool.casesOn t0 h6 h7))))
+  F8.casesOn dp (fun p2 p1 p0 =>
+    Bool.casesOn p2
+      (Bool.casesOn p1 (Bool.casesOn p0 (Or.inl rfl) (step tau (F8.mk false false true) rfl rfl rfl rfl rfl rfl rfl rfl))
+                       (Bool.casesOn p0 (step tau (F8.mk false true false) rfl rfl rfl rfl rfl rfl rfl rfl)
+                                        (step tau (F8.mk false true true)  rfl rfl rfl rfl rfl rfl rfl rfl)))
+      (Bool.casesOn p1 (Bool.casesOn p0 (step tau (F8.mk true false false) rfl rfl rfl rfl rfl rfl rfl rfl)
+                                        (step tau (F8.mk true false true)  rfl rfl rfl rfl rfl rfl rfl rfl))
+                       (Bool.casesOn p0 (step tau (F8.mk true true false)  rfl rfl rfl rfl rfl rfl rfl rfl)
+                                        (step tau (F8.mk true true true)   rfl rfl rfl rfl rfl rfl rfl rfl))))
+
+#print axioms lem_f8_inv_or_zero
+#print axioms lem_f8_monomial_noncancel

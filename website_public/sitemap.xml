@@ -4,9 +4,11 @@
   <url><loc>https://spectralsystems.org/zero-trust.html</loc></url>
   <url><loc>https://spectralsystems.org/benchmarks.html</loc></url>
   <url><loc>https://spectralsystems.org/verification.html</loc></url>
+  <url><loc>https://spectralsystems.org/compiler.html</loc></url>
   <url><loc>https://spectralsystems.org/console-demo/</loc></url>
   <url><loc>https://spectralsystems.org/cots-procurement.html</loc></url>
   <url><loc>https://spectralsystems.org/patents.html</loc></url>
-  <url><loc>https://spectralsystems.org/preprint_Murphy_v1.pdf</loc><priority>1.0</priority></url>
+  <url><loc>https://spectralsystems.org/Murphy_2026_Finite_Fields_Forever.pdf</loc><priority>1.0</priority></url>
   <url><loc>https://spectralsystems.org/Murphy_2026_Everlasting_Light_Cones.pdf</loc><lastmod>2026-12-04</lastmod><priority>0.95</priority></url>
+  <url><loc>https://spectralsystems.org/Murphy_2026_Ones_Without_Remainder.pdf</loc><lastmod>2026-12-16</lastmod><priority>0.95</priority></url>
 </urlset>

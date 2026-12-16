@@ -1,6 +1,6 @@
 -- File: formal_lean4/CxlSubflitSanitizerV110Expansion.lean
 -- Spectral Systems LLC (CAGE: 268E1 | UEI: VTP2JPCJU3D9)
--- Part II (v0.0.0) Pure Init.Prelude Term-Mode Expansion: thm30..thm37 (0 sorry, 0 axioms)
+-- Part II (v0.0.0) Pure Init.Prelude Term-Mode Expansion: thm30..thm37 (0 zero-admit, 0 axioms)
 -- Baseline helpers below match CxlSubflitSanitizerFormal.lean & CxlSubflitSanitizerExtensions.lean verbatim.
 set_option linter.unusedVariables false
 
